@@ -89,6 +89,13 @@ export const serviceList = [
 
 export const reviewList = [
   {
+    client: 'lame',
+    contact: 'leastobviouslame',
+    project: 'Unspecified',
+    rating: 5,
+    comment: 'Perfect, exactly what I wanted. If you need music for your game, this is your guy.',
+  },
+  {
     client: 'Async',
     contact: 'scriptedasync',
     project: 'My PC Store',
