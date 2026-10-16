@@ -28,7 +28,7 @@ const starState = (rating: number, star: number) => {
 ---
 
 <section class="reviews-section" id="reviews">
-  <div class="reviews-viewport">
+  <div class="reviews-viewport" data-reveal="scale">
     <div class="reviews-track">
       {[false, true].map((duplicate) => (
         <div class="reviews-group" aria-hidden={duplicate ? 'true' : undefined}>
@@ -123,7 +123,7 @@ const starState = (rating: number, star: number) => {
     display: flex;
     flex-direction: column;
     margin-top: -2rem;
-    padding: 3rem 0 0;
+    padding: 3rem 0 4rem;
     overflow: hidden;
   }
 
@@ -342,7 +342,7 @@ const starState = (rating: number, star: number) => {
   }
 
   @media (max-width: 640px) {
-    .reviews-section { padding-top: 2rem; }
+    .reviews-section { padding-top: 2rem; padding-bottom: 4rem; }
     .review-card {
       width: min(290px, calc(100vw - 4rem));
       min-height: 165px;

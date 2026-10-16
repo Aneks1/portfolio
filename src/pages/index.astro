@@ -19,6 +19,7 @@ import { localMusicRepository } from '../data/music';
 // Vue islands receive plain serializable data from either source.
 const musicCatalog = await localMusicRepository.loadCatalog();
 const musicAlbums = musicCatalog.toJSON();
+const featuredMusicAlbums = musicAlbums.filter((album) => album.featured);
 ---
 
 <Layout>
@@ -27,9 +28,9 @@ const musicAlbums = musicCatalog.toJSON();
     <ParticleBackdrop />
     <ReviewsSection reviews={reviewList} />
     <MusicSection
-      title="Selected Music"
-      description="Original themes, cinematic cues, and experiments written for games and imagined worlds. Select an album to listen."
-      albums={musicAlbums}
+      title="Featured Music"
+      description="A curated selection of my finest compositions for games, trailers and interactive experiences."
+      albums={featuredMusicAlbums}
     />
     <ServicesSection
       title="Services"

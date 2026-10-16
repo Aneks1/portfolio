@@ -34,6 +34,7 @@ const {
     <meta name="google-site-verification" content="0mYg8r7bcLD-SFJ90F8ZvRmA1kIbc3QAsaSHiBtub6A" />
     <link rel="canonical" href={canonical} />
     <title>{title}</title>
+    <script is:inline>document.documentElement.classList.add('reveal-ready');</script>
     <script
       type="application/ld+json"
       set:html={JSON.stringify({
@@ -55,6 +56,24 @@ const {
     <div class="wrapper">
       <slot />
     </div>
+    <script>
+      const revealItems = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      if (prefersReducedMotion.matches || !('IntersectionObserver' in window)) {
+        revealItems.forEach((item) => item.classList.add('is-revealed'));
+      } else {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -7% 0px' });
+
+        revealItems.forEach((item) => revealObserver.observe(item));
+      }
+    </script>
   </body>
 </html>
 
@@ -87,6 +106,28 @@ const {
     color: inherit;
   }
 
+  .reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(34px);
+    transition:
+      opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal-ready [data-reveal='scale'] {
+    transform: translateY(20px) scale(0.975);
+  }
+
+  .reveal-ready [data-reveal='left'] {
+    transform: translateX(-34px);
+  }
+
+  .reveal-ready [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+
   .wrapper {
     width: min(1500px, 100%);
     margin: 0 auto;
@@ -106,6 +147,12 @@ const {
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+
+    .reveal-ready [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
     }
   }
 </style>

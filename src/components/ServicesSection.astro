@@ -9,13 +9,13 @@ const {
 ---
 
 <section class="section" id="services">
-  <div class="section-header">
+  <div class="section-header" data-reveal>
     <h2>{title}</h2>
     {description && <p>{description}</p>}
   </div>
   <div class="services-grid">
-    {services.map((service) => (
-      <article class="service-card">
+    {services.map((service, index) => (
+      <article class="service-card" data-reveal="scale" style={`--reveal-delay: ${(index % 2) * 100}ms`}>
         <h3>{service.title}</h3>
         <p>{service.description}</p>
         {service.features && (

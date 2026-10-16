@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AllMusicSection from '../components/AllMusicSection.astro';
+import { localMusicRepository } from '../data/music';
+
+const catalog = await localMusicRepository.loadCatalog();
+const albums = catalog.toJSON();
+---
+
+<Layout
+  title="All Music | Gonzalo Ames"
+  description="The complete music catalog of composer and music producer Gonzalo Ames."
+  canonical="https://aneks1.vercel.app/music"
+>
+  <AllMusicSection albums={albums} />
+</Layout>

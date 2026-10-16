@@ -1,0 +1,100 @@
+---
+import AlbumCard from './AlbumCard.vue';
+import MusicPlayer from './MusicPlayer.vue';
+
+const { albums = [] } = Astro.props;
+const tracks = albums.flatMap((album) =>
+  album.tracks.map((track) => ({
+    ...track,
+    artist: track.artist ?? album.artist,
+    cover: track.cover ?? album.cover,
+    albumId: album.id,
+    albumTitle: album.title,
+  })),
+);
+---
+
+<main class="music-page">
+  <a class="back-link" href="/" data-reveal="left">← Back to portfolio</a>
+
+  <header class="music-heading" data-reveal>
+    <span>Complete catalog</span>
+    <h1>All Music</h1>
+    <p>Explore every soundtrack, composition, and arrangement. Select an album to open its track list and listen.</p>
+  </header>
+
+  <section class="album-grid" aria-label="Complete music catalog">
+    {albums.map((album, index) => (
+      <div class="album-reveal" data-reveal="scale" style={`--reveal-delay: ${(index % 3) * 90}ms`}>
+        <AlbumCard client:load album={album} />
+      </div>
+    ))}
+  </section>
+
+  <MusicPlayer client:load playlist={tracks} />
+</main>
+
+<style>
+  .music-page {
+    width: min(1200px, 100%);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 4rem) 0 5rem;
+  }
+
+  .back-link {
+    display: inline-block;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .back-link:hover,
+  .back-link:focus-visible {
+    color: var(--main-color-2);
+    transform: translateX(-3px);
+  }
+
+  .music-heading {
+    max-width: 720px;
+    margin: clamp(3rem, 7vw, 5rem) auto 3rem;
+    text-align: center;
+  }
+
+  .music-heading > span {
+    color: var(--main-color-2);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0.35rem 0 0;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: clamp(2.7rem, 7vw, 4.5rem);
+  }
+
+  .music-heading p {
+    margin: 1rem 0 0;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+
+  .album-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    gap: 1.5rem;
+  }
+
+  .album-reveal { min-width: 0; }
+
+  @media (max-width: 640px) {
+    .music-page { padding-top: 1.5rem; }
+    .music-heading { margin-top: 2.5rem; }
+    .music-heading p { font-size: 1rem; }
+    .album-grid { gap: 1rem; }
+  }
+</style>

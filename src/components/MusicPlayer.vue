@@ -1,7 +1,7 @@
 <template>
   <section
     class="player"
-    :class="{ 'player--inactive': !currentTrack, 'player--hidden': !hasScrolled }"
+    :class="{ 'player--inactive': !currentTrack, 'player--hidden': !hasScrolled && !currentTrack }"
   >
     <Transition name="album-queue" appear>
       <aside
@@ -135,7 +135,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 type Track = {
   id: string;
@@ -311,15 +311,29 @@ const handleScroll = () => {
   hasScrolled.value = window.scrollY > 0;
 };
 
+const emitPlaybackState = () => {
+  window.dispatchEvent(new CustomEvent('music:state', {
+    detail: {
+      trackId: currentTrack.value?.id,
+      isPlaying: isPlaying.value,
+    },
+  }));
+};
+
+watch([currentTrack, isPlaying], emitPlaybackState);
+
 onMounted(() => {
   handleScroll();
   window.addEventListener('scroll', handleScroll, { passive: true });
   window.addEventListener('music:play', handleTrackRequest as EventListener);
+  window.addEventListener('music:toggle', togglePlay as EventListener);
+  emitPlaybackState();
 });
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', handleScroll);
   window.removeEventListener('music:play', handleTrackRequest as EventListener);
+  window.removeEventListener('music:toggle', togglePlay as EventListener);
   if (audioEl.value) {
     audioEl.value.pause();
   }

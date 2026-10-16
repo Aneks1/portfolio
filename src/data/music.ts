@@ -19,6 +19,10 @@ export interface AlbumData {
   cover?: string;
   description?: string;
   year?: number;
+  category?: string;
+  featured?: boolean;
+  itchUrl?: string;
+  youtubeUrl?: string;
 }
 
 export class MusicTrack {
@@ -61,6 +65,10 @@ export class MusicAlbum {
   readonly cover?: string;
   readonly description?: string;
   readonly year?: number;
+  readonly category?: string;
+  readonly featured: boolean;
+  readonly itchUrl?: string;
+  readonly youtubeUrl?: string;
   readonly tracks: readonly MusicTrack[];
 
   constructor(data: Omit<AlbumData, 'tracks'> & { tracks: Array<MusicTrack | TrackData> }) {
@@ -70,6 +78,10 @@ export class MusicAlbum {
     this.cover = data.cover;
     this.description = data.description;
     this.year = data.year;
+    this.category = data.category;
+    this.featured = data.featured ?? false;
+    this.itchUrl = data.itchUrl;
+    this.youtubeUrl = data.youtubeUrl;
     this.tracks = Object.freeze(
       data.tracks.map((track) =>
         track instanceof MusicTrack ? track : new MusicTrack(track),
@@ -98,6 +110,10 @@ export class MusicAlbum {
       ...(this.cover && { cover: this.cover }),
       ...(this.description && { description: this.description }),
       ...(this.year && { year: this.year }),
+      ...(this.category && { category: this.category }),
+      ...(this.featured && { featured: this.featured }),
+      ...(this.itchUrl && { itchUrl: this.itchUrl }),
+      ...(this.youtubeUrl && { youtubeUrl: this.youtubeUrl }),
     };
   }
 }
@@ -177,11 +193,41 @@ const musicAsset = (project: string, filename: string) => `/music/${project}/${f
 
 export const musicCatalog = new MusicCatalog([
   new MusicAlbum({
+    id: 'remnants-of-the-hollow',
+    title: 'Remnants of the Hollow OST',
+    artist: 'Gonzalo Ames',
+    cover: musicAsset('remnants-of-the-hollow', 'remnants-of-the-hollow.png'),
+    description: 'A fully orchestral soundtrack blending haunting melodies, enchanted forests, and orchestral textures. Composed for a mysterious fantasy adventure.',
+    year: 2026,
+    itchUrl: "https://aneks.itch.io/remnants-of-the-hollow",
+    category: 'Dark Fantasy Orchestral',
+    featured: true,
+    tracks: [
+      new MusicTrack({
+        id: 'remnants-of-the-hollow-theme',
+        title: 'Remnants of the Hollow',
+        src: musicAsset('remnants-of-the-hollow', 'Remnants of the Hollow.mp3'),
+      }),
+      new MusicTrack({
+        id: 'remnants-of-the-hollow-enchanted-forest',
+        title: 'Enchanted Forest',
+        src: musicAsset('remnants-of-the-hollow', 'Enchanted Forest.mp3'),
+      }),
+      new MusicTrack({
+        id: 'remnants-of-the-hollow-game-over',
+        title: 'Game Over',
+        src: musicAsset('remnants-of-the-hollow', 'Game Over.mp3'),
+      }),
+    ],
+  }),
+  new MusicAlbum({
     id: 'my-pc-store',
     title: 'My PC Store OST',
     artist: 'Gonzalo Ames',
     cover: musicAsset('my-pc-store', 'my-pc-store.webp'),
     description: 'Original soundtrack for My PC Store.',
+    year: 2026,
+    category: 'Game Soundtrack',
     tracks: [
       new MusicTrack({
         id: 'my-pc-store-background',
@@ -196,6 +242,8 @@ export const musicCatalog = new MusicCatalog([
     artist: 'Gonzalo Ames',
     cover: musicAsset('turning-lie', 'Turning-Lie.png'),
     description: 'Original soundtrack for Turning Lie.',
+    year: 2026,
+    category: 'Game Soundtrack',
     tracks: [
       new MusicTrack({
         id: 'turning-lie-investigation',
@@ -220,6 +268,9 @@ export const musicCatalog = new MusicCatalog([
     artist: 'Gonzalo Ames',
     cover: musicAsset('let-down-your-hair', 'hair.png'),
     description: 'Original soundtrack for Let Your Hair Down.',
+    year: 2026,
+    category: 'Game Soundtrack',
+    itchUrl: 'https://wannibemanisha.itch.io/let-your-hair-down',
     tracks: [
       new MusicTrack({
         id: 'hair-title-screen',
@@ -239,6 +290,8 @@ export const musicCatalog = new MusicCatalog([
     artist: 'Gonzalo Ames',
     cover: musicAsset('catfishing', 'catfishing.png'),
     description: 'OST for Catfishing.',
+    year: 2026,
+    category: 'Game Soundtrack',
     tracks: [
       new MusicTrack({
         id: 'glasswater',
@@ -253,6 +306,8 @@ export const musicCatalog = new MusicCatalog([
     artist: 'Gonzalo Ames',
     cover: musicAsset('undertale-orchestral', 'undertale-orchestral.png'),
     description: 'Orchestral version of the Undertale OST.',
+    year: 2026,
+    category: 'Orchestral Arrangement',
     tracks: [
       new MusicTrack({
         id: 'once-upon-a-time',
@@ -267,6 +322,8 @@ export const musicCatalog = new MusicCatalog([
     artist: 'Gonzalo Ames',
     cover: musicAsset('the-rain-the-river', 'the-rain-the-river.png'),
     description: 'Themes and scenes from a colorful fantasy world.',
+    year: 2026,
+    category: 'Fantasy Soundtrack',
     tracks: [
       new MusicTrack({
         id: 'tlalocan',
