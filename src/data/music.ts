@@ -199,7 +199,7 @@ export const musicCatalog = new MusicCatalog([
     cover: musicAsset('remnants-of-the-hollow', 'remnants-of-the-hollow.png'),
     description: 'A fully orchestral soundtrack blending haunting melodies, enchanted forests, and orchestral textures. Composed for a mysterious fantasy adventure.',
     year: 2026,
-    itchUrl: "https://aneks.itch.io/remnants-of-the-hollow",
+    itchUrl: "https://aneks.itch.io/remnants-of-the-hollow-ost",
     category: 'Dark Fantasy Orchestral',
     featured: true,
     tracks: [
