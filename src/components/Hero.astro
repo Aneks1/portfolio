@@ -1,31 +1,80 @@
 ﻿---
 import Navbar from './Navbar.astro';
+import Announcement from './Announcement.astro';
 const { links = [] } = Astro.props;
 ---
 
 <section class="hero" id="home">
-  <Navbar links={links} />
-  <div class="hero-inner">
-    <h1 class="hero-title">
-      <span>Yo!</span>
-      <span class="hero-title-small">I am</span>
-      <span>Gonzalo Ames,</span>
-      <span class="hero-title-small">aka </span>
-      <span class="aka" aria-label="Aneks">Aneks</span>
-    </h1>
-    <p class="hero-subtitle">
-      A composer creating original music for games, stories, and imagined worlds.
-    </p>
-    <div class="hero-cta">
-      <a class="cta main" href="#music">
-        <span class="cta-label">Listen to my music</span>
-      </a>
-      <a class="cta ghost" href="#contact">Contact me</a>
+  <Announcement/>
+  <canvas id="hero-background"></canvas>
+  <div class="hero-wrapper">
+    <Navbar links={links} />
+    <div class="hero-inner">
+      <h1 class="hero-title">
+        <span>Yo!</span>
+        <span class="hero-title-small">I am</span>
+        <span>Gonzalo Ames,</span>
+        <span class="hero-title-small">aka </span>
+        <span class="aka" aria-label="Aneks">Aneks</span>
+      </h1>
+      <p class="hero-subtitle">
+        A composer creating original music for games, stories, and imagined worlds.
+      </p>
+      <div class="hero-cta">
+        <a class="cta main" href="#music">
+          <span class="cta-label">Listen to my music</span>
+        </a>
+        <a class="cta ghost" href="#contact">Contact me</a>
+      </div>
     </div>
   </div>
 </section>
 
 <script>
+    import * as particulab from 'particulab'
+
+    history.scrollRestoration = "manual"
+
+    window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "instant"
+    })
+
+    document.documentElement.classList.add("scroll-locked")
+
+    const canvas = document.getElementById('hero-background') as HTMLCanvasElement
+
+    const system = new particulab.ParticleSystem(canvas, {
+      canvasSize: {
+        x: canvas.getBoundingClientRect().width,
+        y: canvas.getBoundingClientRect().height
+      },
+      amount: 2000,
+      size: particulab.range(2,2),
+      depth: particulab.range(200, 1000),
+      depthVelocity: particulab.range(0,0),
+      lifeSpan: particulab.range(5, 10),
+      velocity: {
+        x: particulab.range(-50, -45),
+        y: particulab.range(35, 40)
+      },
+      colors: [new particulab.RGBA(255, 255, 255, 1)],
+      opacity: particulab.range(25, 75),
+      perspectiveOptions: {
+        focalLength: 500,
+        near: 10,
+        far: 2000
+      }
+    })
+
+      system.installPlugin(new particulab.FadePlugin({
+        fadeIn: { duration: 1.5, opacity: 0, scaleFactor: 0.5 },
+        fadeOut: { duration: 2.5, opacity: 0, scaleFactor: 1.5 },
+      }));
+
+    system.init()
+
     const spans = document.querySelectorAll<HTMLElement>(
         ".hero-title span"
     );
@@ -48,16 +97,53 @@ const { links = [] } = Astro.props;
 
             await sleep(50 + Math.random() * 100);
         }
+        await sleep(1200);
+        canvas.classList.add('revealed')
+        await sleep(1500);
+        document.documentElement.classList.remove("scroll-locked")
     }
 
     typewriter();
 </script>
 
 <style>
+  html.scroll-locked {
+    overflow: hidden;
+}
+
+  html {
+      scrollbar-gutter: stable;
+  }
+
+  #hero-background {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100vw;
+    height: 100%;
+    background: linear-gradient(
+      to right,
+      rgb(from var(--main-color-1) r g b / 0.05),
+      rgb(from var(--main-color-2) r g b / 0.05)
+    );
+    clip-path: inset(50% 0 50% 0);
+    transition: clip-path 1.5s
+        cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  #hero-background.revealed {
+    clip-path: inset(0 0 0 0);
+  }
+
   .hero {
     position: relative;
-    min-height: calc(100vh - 2rem);
-    width: 100%;
+    overflow: hidden;
+  }
+  .hero-wrapper {
+    position: relative;
+    min-height: calc(100vh - 3rem);
+    width: min(1500px, 100%);
+    margin: auto;
     padding: clamp(2rem, 6vw, 4rem) clamp(1.5rem, 6vw, 5rem) clamp(3rem, 8vw, 5rem);
     display: flex;
     flex-direction: column;
@@ -159,7 +245,7 @@ const { links = [] } = Astro.props;
     justify-content: flex-start;
     gap: 1rem;
     opacity: 0;
-    animation: hero-content-in 2s 6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: hero-content-in 2s 7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   .cta {

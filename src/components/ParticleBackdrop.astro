@@ -14,26 +14,20 @@
     && canvas instanceof HTMLCanvasElement
     && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   ) {
-    const page = backdrop.closest('.page');
-    const particleOrigin = page?.querySelector('#reviews');
     let system: ParticleSystem | undefined;
-    let resizeTimer: number | undefined;
 
     const startParticles = () => {
-      if (!(page instanceof HTMLElement) || !(particleOrigin instanceof HTMLElement)) return;
+      const canvasWidth = Math.max(1, Math.round(backdrop.clientWidth));
+      const canvasHeight = Math.max(1, Math.round(backdrop.clientHeight));
+      if (system && canvas.width === canvasWidth && canvas.height === canvasHeight) return;
 
       system?.stop();
       system?.clear();
 
-      const originY = particleOrigin.offsetTop;
-      const canvasHeight = Math.max(window.innerHeight * 1.5, page.scrollHeight - originY);
-      const canvasWidth = page.getBoundingClientRect().width * 0.8;
-      backdrop.style.top = `${originY}px`;
-      backdrop.style.height = `${canvasHeight}px`;
       backdrop.dataset.ready = 'true';
 
       system = new ParticleSystem(canvas, {
-        canvasSize: { x: Math.max(1, Math.round(canvasWidth)), y: Math.max(1, Math.round(canvasHeight)) },
+        canvasSize: { x: canvasWidth, y: canvasHeight },
         amount: Math.max(24, Math.round((canvasWidth / 55) * 1.5)),
         lifeSpan: range(7, 13),
         size: range(2, 6),
@@ -51,17 +45,14 @@
 
       system.onParticleCreate((particle) => {
         particle.position.x = Math.random() * canvasWidth;
-        particle.position.y = 0;
+        // Particulab uses bottom-left coordinates: canvasHeight is the top edge.
+        particle.position.y = canvasHeight;
       });
       system.init();
     };
 
     startParticles();
-    window.addEventListener('load', startParticles, { once: true });
-    window.addEventListener('resize', () => {
-      window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(startParticles, 150);
-    }, { passive: true });
+    new ResizeObserver(startParticles).observe(backdrop);
   }
 </script>
 
@@ -71,6 +62,9 @@
     z-index: -1;
     left: 50%;
     width: 80%;
+    /* .page starts immediately after the hero. */
+    top: 0;
+    height: 100%;
     min-height: 150vh;
     overflow: hidden;
     opacity: 0;

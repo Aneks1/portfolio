@@ -14,7 +14,7 @@
     "@astrojs/vue": "^5.1.1",
     "@vercel/analytics": "^2.0.1",
     "astro": "^5.14.1",
-    "particulab": "^2.1.4",
+    "particulab": "^2.2.0",
     "vue": "^3.5.22"
   }
 }

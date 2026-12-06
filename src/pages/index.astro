@@ -24,9 +24,8 @@ const featuredMusicAlbums = musicAlbums.filter((album) => album.featured);
 ---
 
 <Layout>
-  <Announcement />
+  <Hero links={navLinks} />
   <main class="page">
-    <Hero links={navLinks} />
     <ParticleBackdrop />
     <ReviewsSection reviews={reviewList} />
     <MusicSection
