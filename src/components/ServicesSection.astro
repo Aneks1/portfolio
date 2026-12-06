@@ -16,11 +16,15 @@ const {
   <div class="services-grid">
     {services.map((service, index) => (
       <article class="service-card" data-reveal="scale" style={`--reveal-delay: ${(index % 2) * 100}ms`}>
+        <span
+            class="service-icon"
+            style={`--icon-url: url('/svgs/${service.icon}')`}
+        ></span>
         <h3>{service.title}</h3>
         <p>{service.description}</p>
         {service.features && (
           <ul class="service-features">
-            {service.features.map((feature) => (
+            {service.features.map((feature: string) => (
               <li>
                 <span
                   class="check-icon"
@@ -40,15 +44,28 @@ const {
               'has-starting-price': Boolean(service.priceLabel),
             }}
           >
-            <strong class:list={{ 'custom-quote': service.price === 'Custom quote' }}>
-              {service.price}
-            </strong>
+            <strong class:list={{ 'custom-quote': service.price === 'Custom quote' }}>{service.price}</strong>
           </div>
         </div>
       </article>
     ))}
   </div>
 </section>
+
+<script>
+const handleOnMouseMove = (e: MouseEvent) => {
+  const target = e.currentTarget as HTMLElement
+  const rect = target.getBoundingClientRect(),
+        x = e.clientX - rect.left,
+        y = e.clientY - rect.top
+  target.style.setProperty("--mouse-x", `${x}px`)
+  target.style.setProperty("--mouse-y", `${y}px`)
+}
+
+for(const card of document.querySelectorAll(".service-card") as NodeListOf<HTMLDivElement>) {
+  card.onmousemove = (e: MouseEvent) => handleOnMouseMove(e)
+}
+</script>
 
 <style>
   .section {
@@ -90,8 +107,53 @@ const {
     padding: clamp(1.35rem, 2.2vw, 1.7rem);
     border-radius: 20px;
     background: rgba(19, 21, 34, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     color: #ebeafd;
+    position: relative;
+  }
+
+  .service-card::before {
+    position: absolute;
+    content: "";
+    height: 100%;
+    left: 0px;
+    border-radius: inherit;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    opacity: 0;
+    background: radial-gradient(
+      900px circle at var(--mouse-x) var(--mouse-y), 
+      rgba(128, 255, 249, 0.075), 
+      transparent 40%
+    );
+    pointer-events: none;
+  }
+
+  .service-card:hover::before {
+    opacity: 1;
+    transition: opacity 0.5s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-10px);
+    transition: transform 1s, border-color 1s;
+    border-color: rgb(from var(--main-color-2) r g b / 0.75);
+  }
+
+  .service-icon {
+    width: 24px;
+    height: 24px;
+
+    background-color: var(--main-color-2);
+
+    mask-image: var(--icon-url);
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+
+    margin: 0px 0px 10px 0px;
   }
 
   .service-card h3 {
@@ -171,18 +233,14 @@ const {
     position: relative;
     display: block;
     flex: 0 0 auto;
-    margin-right: 1rem;
     text-align: right;
   }
 
-  .service-pricing.has-starting-price strong::before {
-    content: "Starting at";
-    position: absolute;
-    left: 50%;
-    bottom: calc(100% + 0.3rem);
-    transform: translateX(-50%);
-    color: rgba(255, 255, 255, 0.58);
-    font-size: 0.68rem;
+  .service-pricing.has-starting-price strong::after {
+    content: "/min";
+    position: relative;
+    color: rgba(255, 255, 255, 0.25);
+    font-size: 1rem;
     font-weight: 400;
     line-height: 1;
     white-space: nowrap;

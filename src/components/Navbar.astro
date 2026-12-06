@@ -26,13 +26,13 @@ const { links = [] } = Astro.props;
     top: 0;
     left: 0;
     opacity: 0;
-    animation: navbar-in 1.2s 0.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: navbar-in 2s 6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   @keyframes navbar-in {
     from {
       opacity: 0;
-      transform: translateY(-22px);
+      transform: translateY(-30px);
     }
     to {
       opacity: 1;

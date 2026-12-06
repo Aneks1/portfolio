@@ -25,10 +25,38 @@ const { links = [] } = Astro.props;
   </div>
 </section>
 
+<script>
+    const spans = document.querySelectorAll<HTMLElement>(
+        ".hero-title span"
+    );
+
+    const sleep = (ms: number) =>
+        new Promise(resolve => setTimeout(resolve, ms));
+
+    async function typewriter() {
+        const texts = Array.from(spans).map(span => {
+            const text = span.textContent ?? "";
+            span.textContent = "";
+            return text;
+        });
+
+        for (let i = 0; i < spans.length; i++) {
+            for (const char of texts[i]) {
+                spans[i].textContent += char;
+                await sleep(50 + Math.random() * 100);
+            }
+
+            await sleep(50 + Math.random() * 100);
+        }
+    }
+
+    typewriter();
+</script>
+
 <style>
   .hero {
     position: relative;
-    min-height: 100vh;
+    min-height: calc(100vh - 2rem);
     width: 100%;
     padding: clamp(2rem, 6vw, 4rem) clamp(1.5rem, 6vw, 5rem) clamp(3rem, 8vw, 5rem);
     display: flex;
@@ -57,9 +85,23 @@ const { links = [] } = Astro.props;
     font-weight: 800;
     letter-spacing: -0.02em;
     text-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
-    opacity: 0;
-    animation: hero-content-in 1.3s 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    /* opacity: 0; */
+    /* animation: hero-content-in 1.3s 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; */
   }
+
+  .hero-title::after {
+    content: "I";
+    animation: blink 0.75s step-end infinite;
+    color: var(--main-color-2);
+    font-weight: 100;
+    position: absolute;
+  }
+
+    @keyframes blink {
+      50% {
+          opacity: 0;
+      }
+    }
 
   .hero-title-small {
     font-size: 0.75em;
@@ -77,7 +119,7 @@ const { links = [] } = Astro.props;
       var(--main-color-2),
       var(--main-color-1)
     );
-    background-size: 300% 100%;
+    background-size: 200%;
     animation: gradient 2.4s linear infinite;
     -webkit-background-clip: text;
     background-clip: text;
@@ -108,7 +150,7 @@ const { links = [] } = Astro.props;
     color: rgba(255, 255, 255, 0.48);
     line-height: 1.5;
     opacity: 0;
-    animation: hero-content-in 1.3s 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: hero-content-in 2s 4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   .hero-cta {
@@ -117,7 +159,7 @@ const { links = [] } = Astro.props;
     justify-content: flex-start;
     gap: 1rem;
     opacity: 0;
-    animation: hero-content-in 1.3s 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: hero-content-in 2s 6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   .cta {
@@ -176,17 +218,17 @@ const { links = [] } = Astro.props;
 
   @keyframes gradient {
     from {
-      background-position: 0% 50%;
+      background-position: 0%;
     }
     to {
-      background-position: 200% 50%;
+      background-position: 200%;
     }
   }
 
   @keyframes hero-content-in {
     from {
       opacity: 0;
-      transform: translateY(28px);
+      transform: translateY(30px);
     }
     to {
       opacity: 1;

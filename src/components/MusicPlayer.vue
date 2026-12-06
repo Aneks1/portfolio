@@ -1,11 +1,13 @@
 <template>
   <section
+    ref="playerEl"
     class="player"
     :class="{ 'player--inactive': !currentTrack, 'player--hidden': !hasScrolled && !currentTrack }"
   >
     <Transition name="album-queue" appear>
       <aside
         v-if="currentTrack && activePlaylist.length"
+        ref="queueEl"
         class="album-queue"
         :class="{ 'album-queue--collapsed': isQueueCollapsed }"
       >
@@ -47,7 +49,6 @@
     <div class="player__details">
       <div class="cover" v-if="currentTrack?.cover" :style="coverStyle"></div>
       <div class="meta" v-if="currentTrack">
-        <span class="label">Now Playing</span>
         <h3>{{ currentTrack.title }}</h3>
         <p>{{ currentTrack.artist }}</p>
       </div>
@@ -135,7 +136,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 type Track = {
   id: string;
@@ -153,6 +154,8 @@ const props = defineProps<{
 }>();
 
 const audioEl = ref<HTMLAudioElement | null>(null);
+const playerEl = ref<HTMLElement | null>(null);
+const queueEl = ref<HTMLElement | null>(null);
 const currentTrack = ref<Track | null>(null);
 const isPlaying = ref(false);
 const duration = ref(0);
@@ -160,6 +163,9 @@ const currentTime = ref(0);
 const progress = ref(0);
 const hasScrolled = ref(false);
 const isQueueCollapsed = ref(false);
+let playerResizeObserver: ResizeObserver | undefined;
+let isPlayerObserved = false;
+let observedQueueEl: HTMLElement | null = null;
 
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
@@ -322,11 +328,35 @@ const emitPlaybackState = () => {
 
 watch([currentTrack, isPlaying], emitPlaybackState);
 
+const updatePlayerOffset = async () => {
+  await nextTick();
+  if (!playerEl.value) return;
+
+  if (playerResizeObserver && !isPlayerObserved) {
+    playerResizeObserver.observe(playerEl.value);
+    isPlayerObserved = true;
+  }
+  if (playerResizeObserver && observedQueueEl !== queueEl.value) {
+    if (observedQueueEl) playerResizeObserver.unobserve(observedQueueEl);
+    if (queueEl.value) playerResizeObserver.observe(queueEl.value);
+    observedQueueEl = queueEl.value;
+  }
+
+  const playerHeight = playerEl.value.getBoundingClientRect().height;
+  const queueHeight = queueEl.value?.getBoundingClientRect().height ?? 0;
+  const offset = Math.ceil(playerHeight + queueHeight + (queueHeight ? 12 : 0) + 24);
+  document.documentElement.style.setProperty('--music-player-offset', `${offset}px`);
+};
+
+watch([currentTrack, activePlaylist, isQueueCollapsed], updatePlayerOffset, { flush: 'post' });
+
 onMounted(() => {
   handleScroll();
   window.addEventListener('scroll', handleScroll, { passive: true });
   window.addEventListener('music:play', handleTrackRequest as EventListener);
   window.addEventListener('music:toggle', togglePlay as EventListener);
+  playerResizeObserver = new ResizeObserver(() => void updatePlayerOffset());
+  void updatePlayerOffset();
   emitPlaybackState();
 });
 
@@ -334,6 +364,8 @@ onBeforeUnmount(() => {
   window.removeEventListener('scroll', handleScroll);
   window.removeEventListener('music:play', handleTrackRequest as EventListener);
   window.removeEventListener('music:toggle', togglePlay as EventListener);
+  playerResizeObserver?.disconnect();
+  document.documentElement.style.removeProperty('--music-player-offset');
   if (audioEl.value) {
     audioEl.value.pause();
   }
@@ -349,12 +381,12 @@ onBeforeUnmount(() => {
   right: 0;
   z-index: 10;
   display: grid;
-  --player-side-width: min(320px, 28vw);
+  --player-side-width: min(310px, 27vw);
   grid-template-columns: var(--player-side-width) minmax(0, 1fr) var(--player-side-width);
   align-items: center;
-  gap: 1.25rem 2rem;
-  padding: 1rem 1.75rem;
-  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0));
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 1rem;
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0));
   background: transparent;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   color: #f2f1ff;
@@ -379,11 +411,11 @@ onBeforeUnmount(() => {
 .album-queue {
   position: absolute;
   bottom: calc(100% + 12px);
-  left: 1.75rem;
-  width: min(360px, calc(100vw - 3.5rem));
+  left: 1rem;
+  width: min(330px, calc(100vw - 2rem));
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
+  border-radius: 16px;
   background-color: rgba(15, 15, 15, 0.5);
   -webkit-backdrop-filter: blur(30px);
   backdrop-filter: blur(30px);
@@ -401,26 +433,13 @@ onBeforeUnmount(() => {
   transform: translateY(14px) scale(0.97);
 }
 
-.album-queue::after {
-  content: "";
-  position: absolute;
-  bottom: -7px;
-  left: 34px;
-  width: 14px;
-  height: 14px;
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(15, 15, 15, 0.72);
-  transform: rotate(45deg);
-}
-
 .album-queue__toggle {
   display: flex;
   width: 100%;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1.35rem 1.4rem 1.2rem;
+  gap: 0.7rem;
+  padding: 0.85rem 1rem 0.75rem;
   border: 0;
   background: transparent;
   color: inherit;
@@ -430,26 +449,26 @@ onBeforeUnmount(() => {
 
 .album-queue__toggle span {
   display: grid;
-  gap: 0.4rem;
+  gap: 0.25rem;
 }
 
 .album-queue__toggle small {
   color: rgba(255, 255, 255, 0.45);
-  font-size: 0.65rem;
+  font-size: 0.58rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .album-queue__toggle strong {
   overflow: hidden;
-  font-size: 1.05rem;
+  font-size: 0.9rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .album-queue__toggle svg {
   flex: 0 0 auto;
-  width: 20px;
+  width: 17px;
   transition: transform 0.2s ease;
 }
 
@@ -473,9 +492,9 @@ onBeforeUnmount(() => {
   display: grid;
   min-height: 0;
   overflow: hidden;
-  gap: 0.25rem;
+  gap: 0.15rem;
   margin: 0;
-  padding: 0 0.8rem 0.9rem;
+  padding: 0 0.65rem 0.7rem;
   list-style: none;
 }
 
@@ -484,8 +503,8 @@ onBeforeUnmount(() => {
   width: 100%;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.72rem 0.75rem;
+  gap: 0.55rem;
+  padding: 0.55rem 0.65rem;
   border: 0;
   border-radius: 12px;
   background: transparent;
@@ -514,14 +533,14 @@ onBeforeUnmount(() => {
 
 .album-queue__title {
   overflow: hidden;
-  font-size: 0.86rem;
+  font-size: 0.8rem;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .album-queue__track svg {
-  width: 15px;
+  width: 13px;
 }
 
 .player--hidden {
@@ -534,13 +553,13 @@ onBeforeUnmount(() => {
 .player__details {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1rem;
   min-width: 0;
 }
 
 .player__transport {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.3rem;
 }
 
 .player__spacer {
@@ -548,7 +567,7 @@ onBeforeUnmount(() => {
 }
 
 .cover {
-  width: 72px;
+  width: 67px;
   aspect-ratio: 1;
   border-radius: 12px;
   background-size: cover;
@@ -558,20 +577,13 @@ onBeforeUnmount(() => {
 
 .meta {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.18rem;
   min-width: 0;
-}
-
-.label {
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  font-size: 0.65rem;
-  color: #9f99c5;
 }
 
 h3 {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 0.88rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -583,6 +595,7 @@ p {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  font-size: 0.72rem;
 }
 
 .placeholder {
@@ -592,7 +605,7 @@ p {
 .controls {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.45rem;
   justify-content: center;
 }
 
@@ -621,14 +634,14 @@ p {
 }
 
 .control--icon {
-  width: 44px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   font-size: 0.9rem;
 }
 
 .control--primary {
-  width: 56px;
-  height: 56px;
+  width: 42px;
+  height: 42px;
   font-size: 1.2rem;
   background: linear-gradient(135deg, #7f5af0, #2cb1bc);
   color: #0f0f14;
@@ -636,15 +649,15 @@ p {
 }
 
 .icon {
-  width: 18px;
-  height: 18px;
+  width: 15px;
+  height: 15px;
   display: block;
 }
 
 .icon--play,
 .icon--pause {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 
 .control--primary:hover:not(:disabled) {
@@ -657,13 +670,15 @@ p {
   align-items: center;
   gap: 0.75rem;
   color: #bbb6dc;
+  width: min(100%, 520px);
+  justify-self: center;
 }
 
 .timeline__bar {
   width: 100%;
   -webkit-appearance: none;
   appearance: none;
-  height: 6px;
+  height: 5px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.14);
   outline: none;
@@ -672,16 +687,16 @@ p {
 
 .timeline__bar::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background: #7f5af0;
   box-shadow: 0 0 0 2px rgba(19, 21, 34, 0.92);
 }
 
 .timeline__bar::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   border: none;
   background: #7f5af0;
@@ -713,8 +728,9 @@ p {
 @media (max-width: 768px) {
   .player {
     grid-template-columns: 1fr;
-    padding: 0.85rem 1.25rem;
-    gap: 1rem;
+    padding: 0.5rem 0.85rem;
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0));
+    gap: 0.5rem;
   }
 
   .player__details {
@@ -722,8 +738,8 @@ p {
   }
 
   .album-queue {
-    left: 1rem;
-    width: min(360px, calc(100vw - 2rem));
+    left: 0.85rem;
+    width: min(330px, calc(100vw - 1.7rem));
   }
 
   .player__spacer {
@@ -735,17 +751,21 @@ p {
   }
 
   h3 {
-    font-size: 1rem;
+    font-size: 0.85rem;
   }
 
   .control--icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .control--primary {
     width: 40px;
     height: 40px;
   }
 
-  .control--primary {
-    width: 52px;
-    height: 52px;
+  .timeline {
+    width: min(96%, 400px);
   }
 }
 </style>
