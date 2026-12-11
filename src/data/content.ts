@@ -119,6 +119,16 @@ export const reviewList = [
     comment:
       'Very friendly and easy to work with! Aneks has an ear for making music that perfectly fits the vibe and pace of the gameplay. Had a great time jamming with them and I am looking forward to working with them again!',
   },
+    {
+    client: 'scv',
+    contact: 'sir.dollars',
+    project: 'Liethal',
+    role: 'Developer',
+    projectUrl: 'https://discord.gg/9mNzErkx5j',
+    rating: 5,
+    comment:
+      'Amazing music for lobby and round.',
+  },
 ];
 
 export const aboutContent = {
