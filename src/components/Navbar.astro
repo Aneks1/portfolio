@@ -7,12 +7,47 @@ const { links = [] } = Astro.props;
   <div class="brand">
     <img src={logo.src} alt="Site logo" class="brand-logo" loading="lazy" />
   </div>
-  <ul class="nav-links">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <ul class="nav-links" id="primary-navigation">
     {links.map((link: any) => (
       <li><a href={link.href}>{link.label}</a></li>
     ))}
   </ul>
 </nav>
+
+<script>
+  const navbar = document.querySelector('.navbar');
+  const menuToggle = navbar?.querySelector('.menu-toggle');
+  const navigation = navbar?.querySelector('.nav-links');
+
+  if (navbar && menuToggle instanceof HTMLButtonElement && navigation) {
+    const setMenuOpen = (open: boolean) => {
+      navbar.classList.toggle('navbar--open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    };
+
+    menuToggle.addEventListener('click', () => {
+      setMenuOpen(!navbar.classList.contains('navbar--open'));
+    });
+
+    navigation.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    });
+
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !navbar.contains(event.target)) setMenuOpen(false);
+    });
+  }
+</script>
 
 <style>
   .navbar {
@@ -25,6 +60,7 @@ const { links = [] } = Astro.props;
     color: #f5f5f5;
     top: 0;
     left: 0;
+    z-index: 4;
     opacity: 0;
     animation: navbar-in 2s 7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
@@ -83,19 +119,91 @@ const { links = [] } = Astro.props;
     color: #abb2ff;
   }
 
-  @media (max-width: 720px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
     .navbar {
-      flex-direction: column;
-      gap: 1.15rem;
-      padding: 1rem;
-      position: static;
+      position: relative;
+      flex-direction: row;
+      gap: 1rem;
+      padding: 0.35rem 0;
       top: auto;
       left: auto;
     }
 
+    .brand-logo {
+      height: 2rem;
+    }
+
+    .menu-toggle {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      margin-left: auto;
+      padding: 10px;
+      place-content: center;
+      gap: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      background: rgba(19, 21, 34, 0.72);
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      border-radius: 999px;
+      background: currentColor;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
     .nav-links {
-      flex-wrap: wrap;
-      justify-content: center;
+      position: absolute;
+      z-index: 5;
+      top: calc(100% + 0.45rem);
+      right: 0;
+      display: grid;
+      min-width: 190px;
+      gap: 0.2rem;
+      padding: 0.65rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      background: rgba(19, 21, 34, 0.94);
+      background-clip: border-box;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 0.65rem 0.75rem;
+      border-radius: 10px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.92rem;
+    }
+
+    .navbar--open .nav-links {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .navbar--open .menu-toggle span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .navbar--open .menu-toggle span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .navbar--open .menu-toggle span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
     }
   }
 </style>

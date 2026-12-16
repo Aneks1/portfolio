@@ -318,13 +318,38 @@
   }
 
   @media (max-width: 640px) {
+    .contact-section {
+      padding: 3rem 0;
+    }
+
+    .contact-card {
+      padding: 1.25rem;
+      border-radius: 18px;
+    }
+
+    .contact-heading {
+      margin-bottom: 1.75rem;
+    }
+
+    .contact-heading p {
+      font-size: 0.95rem;
+    }
+
     .form-grid {
       grid-template-columns: 1fr;
+    }
+
+    .form-grid > label {
+      min-width: 0;
     }
 
     .form-footer {
       align-items: stretch;
       flex-direction: column;
+    }
+
+    .form-footer button {
+      width: 100%;
     }
   }
 </style>

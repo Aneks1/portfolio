@@ -160,4 +160,14 @@ function playAlbum() {
   color: rgba(255, 255, 255, 0.42);
   font-size: 0.82rem;
 }
+
+@media (max-width: 480px) {
+  .album-card {
+    flex-basis: auto;
+  }
+
+  .album {
+    padding: 0.9rem;
+  }
+}
 </style>

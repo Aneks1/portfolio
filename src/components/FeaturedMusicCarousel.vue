@@ -192,6 +192,19 @@ h3 { margin: 0; color: rgba(255, 255, 255, 0.92); font-size: clamp(2rem, 4vw, 3r
   .carousel-footer { align-items: flex-start; }
 }
 
+@media (max-width: 420px) {
+  .project-card { gap: 1.25rem; padding: 0.85rem 0.85rem 5rem; border-radius: 18px; }
+  .project-artwork { border-radius: 13px; }
+  .project-info { gap: 0.85rem; }
+  h3 { font-size: clamp(1.65rem, 9vw, 2rem); }
+  .project-description { font-size: 0.92rem; line-height: 1.6; }
+  .project-links { width: 100%; }
+  .project-links a { flex: 1 1 135px; padding-inline: 0.8rem; text-align: center; }
+  .project-play { width: 52px; height: 52px; }
+  .carousel-footer { gap: 0.75rem; padding-top: 1.25rem; }
+  .view-all { font-size: 0.84rem; text-align: right; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .project-card-enter-active, .project-card-leave-active { transition: none; }
 }

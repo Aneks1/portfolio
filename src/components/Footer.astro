@@ -42,4 +42,11 @@ const { copyright, links = [] } = Astro.props;
   .footer-links a:focus {
     color: #e7e3ff;
   }
+
+  @media (max-width: 480px) {
+    .footer {
+      justify-content: center;
+      text-align: center;
+    }
+  }
 </style>

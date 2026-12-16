@@ -262,6 +262,10 @@ for(const card of document.querySelectorAll(".service-card") as NodeListOf<HTMLD
   }
 
   @media (max-width: 640px) {
+    .section {
+      padding: 3rem 0;
+    }
+
     .services-grid {
       grid-template-columns: 1fr;
     }
@@ -272,6 +276,28 @@ for(const card of document.querySelectorAll(".service-card") as NodeListOf<HTMLD
 
     .section-header p {
       font-size: 1.05rem;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .service-card {
+      padding: 1.15rem;
+    }
+
+    .service-footer {
+      align-items: stretch;
+      flex-direction: column;
+      padding-top: 1.5rem;
+    }
+
+    .service-action {
+      text-align: center;
+    }
+
+    .service-pricing {
+      align-self: center;
+      margin: 1rem 0 0;
+      text-align: center;
     }
   }
 </style>

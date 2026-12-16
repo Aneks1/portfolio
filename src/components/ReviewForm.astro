@@ -451,7 +451,26 @@ import starHalf from '../assets/star-half.svg';
   }
 
   @media (max-width: 640px) {
+    .review-page {
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .review-card {
+      padding: 1.25rem;
+      border-radius: 18px;
+    }
+
+    .review-heading {
+      margin-bottom: 1.75rem;
+    }
+
+    .review-heading p {
+      font-size: 0.95rem;
+    }
+
     .form-grid { grid-template-columns: 1fr; }
+    .form-grid > label { min-width: 0; }
     .form-footer { align-items: stretch; flex-direction: column; }
+    .form-footer button { width: 100%; }
   }
 </style>
