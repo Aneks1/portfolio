@@ -15,19 +15,26 @@
         "id": "remnants-of-the-hollow-theme",
         "title": "Remnants of the Hollow",
         "src": "/music/remnants-of-the-hollow/Remnants of the Hollow.mp3",
-        "genres": ["Dark Fantasy Orchestral"]
+        "genres": [
+          "Orchestral",
+          "Dark Fantasy"
+        ]
       },
       {
         "id": "remnants-of-the-hollow-enchanted-forest",
         "title": "Enchanted Forest",
         "src": "/music/remnants-of-the-hollow/Enchanted Forest.mp3",
-        "genres": ["Dark Fantasy Orchestral"]
+        "genres": [
+          "Dark Fantasy Orchestral"
+        ]
       },
       {
         "id": "remnants-of-the-hollow-game-over",
         "title": "Game Over",
         "src": "/music/remnants-of-the-hollow/Game Over.mp3",
-        "genres": ["Dark Fantasy Orchestral"]
+        "genres": [
+          "Dark Fantasy Orchestral"
+        ]
       }
     ]
   },
@@ -39,6 +46,7 @@
     "description": "Roblox game about fishing!",
     "year": 2026,
     "category": "Game Soundtrack",
+    "featured": false,
     "robloxUrl": "https://www.roblox.com/games/139994261919619/Pull-It#!/about",
     "tracks": [
       {
@@ -47,23 +55,30 @@
         "src": "/music/pull-it/Pull It.mp3",
         "artist": "Gonzalo Ames",
         "description": "Relaxing track for the first zone.",
-        "genres": ["Ambient"]
+        "genres": [
+          "Ambient"
+        ]
       }
     ]
   },
   {
     "id": "my-pc-store",
-    "title": "My PC Store OST",
+    "title": "Build a PC OST",
     "artist": "Gonzalo Ames",
     "cover": "/music/my-pc-store/my-pc-store.webp",
     "description": "Original soundtrack for My PC Store.",
     "year": 2026,
     "category": "Game Soundtrack",
+    "featured": false,
+    "robloxUrl": "https://www.roblox.com/games/124383051659240/Build-a-PC",
     "tracks": [
       {
         "id": "my-pc-store-background",
         "title": "Background",
-        "src": "/music/my-pc-store/background.mp3"
+        "src": "/music/my-pc-store/background.mp3",
+        "genres": [
+          "Ambient"
+        ]
       }
     ]
   },
@@ -75,6 +90,8 @@
     "description": "Original soundtrack for Turning Lie.",
     "year": 2026,
     "category": "Game Soundtrack",
+    "featured": false,
+    "itchUrl": "https://worldvlad.itch.io/turning-lie",
     "tracks": [
       {
         "id": "turning-lie-investigation",
@@ -101,17 +118,27 @@
     "description": "Original soundtrack for Let Your Hair Down.",
     "year": 2026,
     "category": "Game Soundtrack",
+    "featured": false,
     "itchUrl": "https://wannibemanisha.itch.io/let-your-hair-down",
     "tracks": [
       {
         "id": "hair-title-screen",
         "title": "Title Screen",
-        "src": "/music/let-down-your-hair/hair-title-screen.mp3"
+        "src": "/music/let-down-your-hair/hair-title-screen.mp3",
+        "genres": [
+          "Fantasy",
+          "Medieval"
+        ]
       },
       {
         "id": "hair-ambient",
         "title": "Ambient",
-        "src": "/music/let-down-your-hair/hair-ambient.mp3"
+        "src": "/music/let-down-your-hair/hair-ambient.mp3",
+        "genres": [
+          "Fantasy",
+          "Medieval",
+          "Orchestral"
+        ]
       }
     ]
   },
@@ -123,11 +150,17 @@
     "description": "OST for Catfishing.",
     "year": 2026,
     "category": "Game Soundtrack",
+    "featured": false,
+    "assetPackUrl": "https://aneks.itch.io/catfishing-ost",
+    "itchUrl": "https://confused-crimson.itch.io/catfishing",
     "tracks": [
       {
         "id": "glasswater",
         "title": "Glasswater",
-        "src": "/music/catfishing/Glasswater.mp3"
+        "src": "/music/catfishing/Glasswater.mp3",
+        "genres": [
+          "Ambient"
+        ]
       }
     ]
   },
@@ -139,11 +172,14 @@
     "description": "Orchestral version of the Undertale OST.",
     "year": 2026,
     "category": "Orchestral Arrangement",
+    "featured": false,
+    "youtubeUrl": "https://www.youtube.com/watch?v=b871IYsAUYs",
     "tracks": [
       {
         "id": "once-upon-a-time",
         "title": "Once Upon a Time",
-        "src": "/music/undertale-orchestral/once-upon-a-time.wav"
+        "src": "/music/undertale-orchestral/once-upon-a-time.wav",
+        "artist": "Gonzalo Ames"
       }
     ]
   },
@@ -155,21 +191,32 @@
     "description": "Themes and scenes from a colorful fantasy world.",
     "year": 2026,
     "category": "Fantasy Soundtrack",
+    "featured": false,
+    "itchUrl": "https://asterupnorth.itch.io/rain-returns-river",
     "tracks": [
       {
         "id": "tlalocan",
         "title": "Tlalocan",
-        "src": "/music/the-rain-the-river/Tlalocan.mp3"
+        "src": "/music/the-rain-the-river/Tlalocan.mp3",
+        "genres": [
+          "Ambient"
+        ]
       },
       {
         "id": "teotihuacan",
         "title": "Teotihuacan",
-        "src": "/music/the-rain-the-river/Teotihuacan.mp3"
+        "src": "/music/the-rain-the-river/Teotihuacan.mp3",
+        "genres": [
+          "Ambient"
+        ]
       },
       {
         "id": "village",
         "title": "Village",
-        "src": "/music/the-rain-the-river/Village.mp3"
+        "src": "/music/the-rain-the-river/Village.mp3",
+        "genres": [
+          "Ambient"
+        ]
       }
     ]
   }
