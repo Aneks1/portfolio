@@ -1,0 +1,50 @@
+media:
+  - name: music
+    label: Music files and artwork
+    input: public/music
+    output: /music
+    categories: [image, audio]
+
+content:
+  - name: music_catalog
+    label: Music catalog
+    type: file
+    path: src/data/music.json
+    list: true
+    fields:
+      - { name: id, label: Project ID, type: string, required: true }
+      - { name: title, type: string, required: true }
+      - { name: artist, type: string, required: true }
+      - name: cover
+        type: image
+        options: { media: music }
+      - { name: description, type: text }
+      - { name: year, type: number }
+      - { name: category, type: string }
+      - { name: genre, type: string }
+      - { name: assetPackUrl, label: Asset Pack URL, type: string }
+      - { name: youtubeUrl, label: YouTube URL, type: string }
+      - { name: robloxUrl, label: Roblox URL, type: string }
+      - { name: itchUrl, label: itch.io URL, type: string }
+      - name: tracks
+        type: object
+        list: true
+        required: true
+        fields:
+          - { name: id, label: Track ID, type: string, required: true }
+          - { name: title, type: string, required: true }
+          - name: src
+            label: Audio file
+            type: file
+            required: true
+            options:
+              media: music
+              categories: [audio]
+          - { name: artist, type: string }
+          - name: cover
+            type: image
+            options: { media: music }
+          - { name: duration, type: string, readonly: true }
+          - { name: description, type: text }
+          - { name: genre, type: string }
+          - { name: featured, type: boolean, default: false }

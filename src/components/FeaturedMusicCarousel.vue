@@ -18,9 +18,11 @@
             <span v-if="activeAlbum.year">{{ activeAlbum.year }}</span>
             <span>{{ activeAlbum.tracks.length }} {{ activeAlbum.tracks.length === 1 ? 'track' : 'tracks' }}</span>
           </p>
-          <div v-if="activeAlbum.itchUrl || activeAlbum.youtubeUrl" class="project-links">
-            <a v-if="activeAlbum.itchUrl" :href="activeAlbum.itchUrl" target="_blank" rel="noopener noreferrer">Buy Asset Pack</a>
+          <div v-if="activeAlbum.assetPackUrl || activeAlbum.itchUrl || activeAlbum.youtubeUrl || activeAlbum.robloxUrl" class="project-links">
+            <a v-if="activeAlbum.assetPackUrl" :href="activeAlbum.assetPackUrl" target="_blank" rel="noopener noreferrer">Buy Asset Pack</a>
             <a v-if="activeAlbum.youtubeUrl" :href="activeAlbum.youtubeUrl" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a v-if="activeAlbum.robloxUrl" :href="activeAlbum.robloxUrl" target="_blank" rel="noopener noreferrer">Roblox</a>
+            <a v-if="activeAlbum.itchUrl" :href="activeAlbum.itchUrl" target="_blank" rel="noopener noreferrer">itch.io</a>
           </div>
         </div>
         <button type="button" class="project-play" :aria-label="isActiveAndPlaying ? `Pause ${activeAlbum.title}` : `Play ${activeAlbum.title}`" @click="toggleAlbum">
@@ -53,7 +55,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
 type Track = { id: string; title: string; src: string; artist?: string; cover?: string; duration?: string };
-type Album = { id: string; title: string; artist: string; tracks: Track[]; cover?: string; description?: string; year?: number; category?: string; itchUrl?: string; youtubeUrl?: string };
+type Album = { id: string; title: string; artist: string; tracks: Track[]; cover?: string; description?: string; year?: number; category?: string; assetPackUrl?: string; itchUrl?: string; youtubeUrl?: string; robloxUrl?: string };
 
 const props = defineProps<{ albums: Album[] }>();
 const activeIndex = ref(0);

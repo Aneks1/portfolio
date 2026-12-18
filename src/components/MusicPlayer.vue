@@ -99,7 +99,7 @@ async function ensureWave() {
   wave = WaveSurfer.create({ container:waveformEl.value, media:audioEl.value, height:36, waveColor:'rgba(190,190,205,.42)', progressColor:gradient ?? primary, cursorColor:primary, cursorWidth:1, barWidth:2, barGap:4, barRadius:2, normalize:true });
 }
 
-async function loadTrack(track:Track) {
+async function loadTrack(track:Track,startTime=0) {
   if (!track.src) return;
   const request = ++loadRequest;
   const changed = currentTrack.value?.id !== track.id;
@@ -118,22 +118,24 @@ async function loadTrack(track:Track) {
   }
   if (request !== loadRequest) return;
   waveLoading.value = false;
+  if(startTime>0&&Number.isFinite(startTime))audioEl.value.currentTime=startTime;
   void audioEl.value.play().catch(() => { isPlaying.value = false; });
 }
 function togglePlay() { if (!audioEl.value) return; audioEl.value.paused ? void audioEl.value.play() : audioEl.value.pause(); }
 function playNext() { const index=currentIndex.value; const next=index<0?playbackQueue.value[0]:playbackQueue.value[(index+1)%playbackQueue.value.length]; if(next) void loadTrack(next); }
 function playPrevious() { if(!audioEl.value||!currentTrack.value)return; if(audioEl.value.currentTime>3||currentIndex.value<0){audioEl.value.currentTime=0;return} const track=playbackQueue.value[(currentIndex.value-1+playbackQueue.value.length)%playbackQueue.value.length]; if(track)void loadTrack(track); }
 function handleEnded(){ isPlaying.value=false; playNext(); }
-function syncTime(){ if(!audioEl.value)return; currentTime.value=audioEl.value.currentTime; if(Number.isFinite(audioEl.value.duration))trackDuration.value=audioEl.value.duration; }
+function syncTime(){if(!audioEl.value)return;currentTime.value=audioEl.value.currentTime;if(Number.isFinite(audioEl.value.duration))trackDuration.value=audioEl.value.duration;emitState();}
 function updateVolume(){ if(!audioEl.value)return; audioEl.value.volume=volume.value; audioEl.value.muted=false; muted.value=false; }
 function toggleMute(){ if(!audioEl.value)return; audioEl.value.muted=!audioEl.value.muted; muted.value=audioEl.value.muted; }
 function closePlayer(){loadRequest++;waveLoading.value=false;audioEl.value?.pause();if(audioEl.value){audioEl.value.removeAttribute('src');audioEl.value.load()}wave?.empty();currentTrack.value=null;activePlaylist.value=[];queueOpen.value=false;currentTime.value=0;trackDuration.value=0;}
-function handleTrackRequest(event:Event){ const detail=(event as CustomEvent<Track|{track:Track;playlist?:Track[]}>).detail;if(!detail)return;const album='track' in detail;const requested=album?detail.track:detail;activePlaylist.value=album&&detail.playlist?.length?detail.playlist:[];queueOpen.value=false;const track=requested.src?requested:playbackQueue.value.find(item=>item.id===requested.id);if(track)void loadTrack(track); }
-function emitState(){ window.dispatchEvent(new CustomEvent('music:state',{detail:{trackId:currentTrack.value?.id,isPlaying:isPlaying.value}})); }
+function handleTrackRequest(event:Event){const detail=(event as CustomEvent<Track|{track:Track;playlist?:Track[];startTime?:number}>).detail;if(!detail)return;const album='track' in detail;const requested=album?detail.track:detail;activePlaylist.value=album&&detail.playlist?.length?detail.playlist:[];queueOpen.value=false;const track=requested.src?requested:playbackQueue.value.find(item=>item.id===requested.id);if(track)void loadTrack(track,album?detail.startTime:0);}
+function handleSeek(event:Event){const time=(event as CustomEvent<{time?:number}>).detail?.time;if(audioEl.value&&typeof time==='number'&&Number.isFinite(time)){audioEl.value.currentTime=Math.min(Math.max(time,0),audioEl.value.duration||time);syncTime();}}
+function emitState(){window.dispatchEvent(new CustomEvent('music:state',{detail:{trackId:currentTrack.value?.id,isPlaying:isPlaying.value,currentTime:currentTime.value,duration:trackDuration.value}}));}
 async function updateOffset(){await nextTick();if(playerEl.value&&resizeObserver)resizeObserver.observe(playerEl.value);const height=currentTrack.value&&playerEl.value?playerEl.value.getBoundingClientRect().height:0;document.documentElement.style.setProperty('--music-player-offset',height?`${Math.ceil(height+42)}px`:'0px');}
 watch([currentTrack,isPlaying],emitState);watch(currentTrack,updateOffset,{flush:'post'});
-onMounted(()=>{window.addEventListener('music:play',handleTrackRequest as EventListener);window.addEventListener('music:toggle',togglePlay as EventListener);resizeObserver=new ResizeObserver(()=>void updateOffset());document.documentElement.style.setProperty('--music-player-offset','0px');emitState();});
-onBeforeUnmount(()=>{window.removeEventListener('music:play',handleTrackRequest as EventListener);window.removeEventListener('music:toggle',togglePlay as EventListener);resizeObserver?.disconnect();wave?.destroy();audioEl.value?.pause();document.documentElement.style.setProperty('--music-player-offset','0px');});
+onMounted(()=>{window.addEventListener('music:play',handleTrackRequest as EventListener);window.addEventListener('music:toggle',togglePlay as EventListener);window.addEventListener('music:seek',handleSeek as EventListener);resizeObserver=new ResizeObserver(()=>void updateOffset());document.documentElement.style.setProperty('--music-player-offset','0px');emitState();});
+onBeforeUnmount(()=>{window.removeEventListener('music:play',handleTrackRequest as EventListener);window.removeEventListener('music:toggle',togglePlay as EventListener);window.removeEventListener('music:seek',handleSeek as EventListener);resizeObserver?.disconnect();wave?.destroy();audioEl.value?.pause();document.documentElement.style.setProperty('--music-player-offset','0px');});
 </script>
 
 <style scoped>

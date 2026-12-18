@@ -20,7 +20,9 @@ import { localMusicRepository } from '../data/music';
 // Vue islands receive plain serializable data from either source.
 const musicCatalog = await localMusicRepository.loadCatalog();
 const musicAlbums = musicCatalog.toJSON();
-const featuredMusicAlbums = musicAlbums.filter((album) => album.featured);
+const featuredMusicAlbums = musicAlbums
+  .filter((album) => album.tracks.some((track) => track.featured))
+  .map((album) => ({ ...album, tracks: album.tracks.filter((track) => track.featured) }));
 ---
 
 <Layout>
