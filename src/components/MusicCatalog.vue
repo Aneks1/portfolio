@@ -21,6 +21,7 @@
           <div v-else class="cover-placeholder" aria-hidden="true"></div>
           <p v-if="album.category" class="eyebrow">{{ album.category }}</p>
           <p class="project__meta"><span v-if="album.year">{{ album.year }}</span><span>{{ album.tracks.length }} {{ album.tracks.length===1?'track':'tracks' }}</span></p>
+          <div v-if="albumGenres(album).length" class="project__genres"><span v-for="item in albumGenres(album)" :key="item">{{ item }}</span></div>
           <div v-if="projectLinks(album).length" class="project__links">
             <a v-for="link in projectLinks(album)" :key="link.label" :href="link.url" target="_blank" rel="noopener noreferrer"><img :src="link.icon" alt="" />{{ link.label }}</a>
           </div>
@@ -40,19 +41,20 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import CatalogTrack from './CatalogTrack.vue';
-type Track={id:string;title:string;src:string;artist?:string;cover?:string;duration?:string;description?:string;genre?:string;featured?:boolean};
-type Album={id:string;title:string;artist:string;cover?:string;description?:string;year?:number;category?:string;genre?:string;assetPackUrl?:string;youtubeUrl?:string;robloxUrl?:string;itchUrl?:string;tracks:Track[]};
+type Track={id:string;title:string;src:string;artist?:string;duration?:string;description?:string;genres?:string[]};
+type Album={id:string;title:string;artist:string;cover?:string;description?:string;year?:number;category?:string;featured?:boolean;assetPackUrl?:string;youtubeUrl?:string;robloxUrl?:string;itchUrl?:string;tracks:Track[]};
 type Waveform={duration:number;peaks:number[]};
 const props=defineProps<{albums:Album[];waveforms:Record<string,Waveform>}>();
 const query=ref('');const category=ref('All Music');const genre=ref('All Genres');
 const categories=computed(()=>['All Music',...new Set(props.albums.map(album=>album.category).filter(Boolean) as string[])]);
-const genres=computed(()=>['All Genres',...new Set(props.albums.flatMap(album=>[album.genre,...album.tracks.map(track=>track.genre)]).filter(Boolean) as string[])]);
-const enriched=(album:Album)=>album.tracks.map(track=>({...track,artist:track.artist??album.artist,cover:track.cover??album.cover,albumId:album.id,albumTitle:album.title}));
+const genres=computed(()=>['All Genres',...new Set(props.albums.flatMap(album=>album.tracks.flatMap(track=>track.genres??[])))]);
+const albumGenres=(album:Album)=>[...new Set(album.tracks.flatMap(track=>track.genres??[]))];
+const enriched=(album:Album)=>album.tracks.map(track=>({...track,artist:track.artist??album.artist,cover:album.cover,albumId:album.id,albumTitle:album.title}));
 const filteredAlbums=computed(()=>props.albums.flatMap(album=>{
   if(category.value!=='All Music'&&album.category!==category.value)return[];
-  if(genre.value!=='All Genres'&&album.genre!==genre.value&&!album.tracks.some(track=>track.genre===genre.value))return[];
-  const needle=query.value.toLocaleLowerCase();const projectMatches=!needle||[album.title,album.description,album.category,album.genre].some(value=>value?.toLocaleLowerCase().includes(needle));
-  const visibleTracks=projectMatches?album.tracks:album.tracks.filter(track=>[track.title,track.description,track.genre].some(value=>value?.toLocaleLowerCase().includes(needle)));
+  if(genre.value!=='All Genres'&&!album.tracks.some(track=>track.genres?.includes(genre.value)))return[];
+  const needle=query.value.toLocaleLowerCase();const projectMatches=!needle||[album.title,album.description,album.category].some(value=>value?.toLocaleLowerCase().includes(needle));
+  const visibleTracks=projectMatches?album.tracks:album.tracks.filter(track=>[track.title,track.description,...(track.genres??[])].some(value=>value?.toLocaleLowerCase().includes(needle)));
   return visibleTracks.length?[{...album,visibleTracks,playlist:enriched(album)}]:[];
 }));
 const projectLinks=(album:Album)=>[
@@ -68,6 +70,8 @@ const projectLinks=(album:Album)=>[
 .catalog-controls,.project{border:1px solid rgba(255,255,255,.12);background-color:rgba(19,21,34,.78);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
 .project{margin-bottom:1.5rem;padding:clamp(1rem,3vw,2rem);border-radius:22px}
 .project:first-child{padding-top:clamp(1rem,3vw,2rem)}
+.project__genres{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}.project__genres span{padding:.3rem .55rem;border:1px solid rgb(from var(--main-color-2) r g b/.8);border-radius:999px;color:var(--main-color-2);font-size:.66rem;line-height:1}
+.genre-filter select{-webkit-appearance:none;appearance:none;padding-right:2.2rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23bfc1d0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .75rem center}
 .project__links img{filter:brightness(0) invert(1);opacity:.75}
 @media(max-width:700px){.filter-row{align-items:stretch;flex-direction:column}.genre-filter{justify-content:space-between}.project{grid-template-columns:1fr;padding:1rem}.project__summary{display:grid;grid-template-columns:110px minmax(0,1fr);column-gap:1rem;align-items:start}.project__summary>img,.cover-placeholder{grid-row:1/5}.eyebrow{margin:.2rem 0 0}.project__meta{margin:.65rem 0 0}.project__links{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}.project__content>header{padding-top:.25rem}}
 @media(max-width:420px){.catalog-controls{padding:.75rem;border-radius:16px}.category-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.25rem}.category-filters button{flex:0 0 auto}.project__summary{grid-template-columns:88px minmax(0,1fr)}.project__links{grid-template-columns:1fr}}

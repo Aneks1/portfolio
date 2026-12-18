@@ -21,7 +21,7 @@ content:
       - { name: description, type: text }
       - { name: year, type: number }
       - { name: category, type: string }
-      - { name: genre, type: string }
+      - { name: featured, type: boolean, default: false }
       - { name: assetPackUrl, label: Asset Pack URL, type: string }
       - { name: youtubeUrl, label: YouTube URL, type: string }
       - { name: robloxUrl, label: Roblox URL, type: string }
@@ -41,10 +41,8 @@ content:
               media: music
               categories: [audio]
           - { name: artist, type: string }
-          - name: cover
-            type: image
-            options: { media: music }
           - { name: duration, type: string, readonly: true }
           - { name: description, type: text }
-          - { name: genre, type: string }
-          - { name: featured, type: boolean, default: false }
+          - name: genres
+            type: string
+            list: true
