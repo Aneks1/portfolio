@@ -1,23 +1,190 @@
 [
-  {"id":"remnants-of-the-hollow","title":"Remnants of the Hollow OST","artist":"Gonzalo Ames","cover":"/music/remnants-of-the-hollow/remnants-of-the-hollow.png","description":"A fully orchestral soundtrack blending haunting melodies, enchanted forests, and orchestral textures. Composed for a mysterious fantasy adventure.","year":2026,"category":"Dark Fantasy Orchestral","assetPackUrl":"https://aneks.itch.io/remnants-of-the-hollow-ost","tracks":[
-    {"id":"remnants-of-the-hollow-theme","title":"Remnants of the Hollow","src":"/music/remnants-of-the-hollow/Remnants of the Hollow.mp3","featured":true},
-    {"id":"remnants-of-the-hollow-enchanted-forest","title":"Enchanted Forest","src":"/music/remnants-of-the-hollow/Enchanted Forest.mp3","featured":true},
-    {"id":"remnants-of-the-hollow-game-over","title":"Game Over","src":"/music/remnants-of-the-hollow/Game Over.mp3","featured":true}]},
-  {"id":"my-pc-store","title":"My PC Store OST","artist":"Gonzalo Ames","cover":"/music/my-pc-store/my-pc-store.webp","description":"Original soundtrack for My PC Store.","year":2026,"category":"Game Soundtrack","tracks":[
-    {"id":"my-pc-store-background","title":"Background","src":"/music/my-pc-store/background.mp3","featured":false}]},
-  {"id":"turning-lie","title":"Turning Lie OST","artist":"Gonzalo Ames","cover":"/music/turning-lie/Turning-Lie.png","description":"Original soundtrack for Turning Lie.","year":2026,"category":"Game Soundtrack","tracks":[
-    {"id":"turning-lie-investigation","title":"Investigation","src":"/music/turning-lie/Investigation.mp3","featured":false},
-    {"id":"turning-lie-interrogation","title":"Interrogation","src":"/music/turning-lie/Interrogation.mp3","featured":false},
-    {"id":"turning-lie-cornering","title":"Cornering","src":"/music/turning-lie/Cornering.mp3","featured":false}]},
-  {"id":"let-down-your-hair","title":"Let down your hair! OST","artist":"Gonzalo Ames","cover":"/music/let-down-your-hair/hair.png","description":"Original soundtrack for Let Your Hair Down.","year":2026,"category":"Game Soundtrack","itchUrl":"https://wannibemanisha.itch.io/let-your-hair-down","tracks":[
-    {"id":"hair-title-screen","title":"Title Screen","src":"/music/let-down-your-hair/hair-title-screen.mp3","featured":false},
-    {"id":"hair-ambient","title":"Ambient","src":"/music/let-down-your-hair/hair-ambient.mp3","featured":false}]},
-  {"id":"catfishing-ost","title":"Catfishing OST","artist":"Gonzalo Ames","cover":"/music/catfishing/catfishing.png","description":"OST for Catfishing.","year":2026,"category":"Game Soundtrack","tracks":[
-    {"id":"glasswater","title":"Glasswater","src":"/music/catfishing/Glasswater.mp3","featured":false}]},
-  {"id":"undertale","title":"Undertale Orchestral","artist":"Gonzalo Ames","cover":"/music/undertale-orchestral/undertale-orchestral.png","description":"Orchestral version of the Undertale OST.","year":2026,"category":"Orchestral Arrangement","tracks":[
-    {"id":"once-upon-a-time","title":"Once Upon a Time","src":"/music/undertale-orchestral/once-upon-a-time.wav","featured":false}]},
-  {"id":"rain-ost","title":"The Rain, The River OST","artist":"Gonzalo Ames","cover":"/music/the-rain-the-river/the-rain-the-river.png","description":"Themes and scenes from a colorful fantasy world.","year":2026,"category":"Fantasy Soundtrack","tracks":[
-    {"id":"tlalocan","title":"Tlalocan","src":"/music/the-rain-the-river/Tlalocan.mp3","featured":false},
-    {"id":"teotihuacan","title":"Teotihuacan","src":"/music/the-rain-the-river/Teotihuacan.mp3","featured":false},
-    {"id":"village","title":"Village","src":"/music/the-rain-the-river/Village.mp3","featured":false}]}
+  {
+    "id": "remnants-of-the-hollow",
+    "title": "Remnants of the Hollow OST",
+    "artist": "Gonzalo Ames",
+    "cover": "/music/remnants-of-the-hollow/remnants-of-the-hollow.png",
+    "description": "A fully orchestral soundtrack blending haunting melodies, enchanted forests, and orchestral textures. Composed for a mysterious fantasy adventure.",
+    "year": 2026,
+    "category": "Asset Pack",
+    "genre": "Dark Fantasy Orchestral",
+    "assetPackUrl": "https://aneks.itch.io/remnants-of-the-hollow-ost",
+    "itchUrl": "https://aneks.itch.io/remnants-of-the-hollow",
+    "tracks": [
+      {
+        "id": "remnants-of-the-hollow-theme",
+        "title": "Remnants of the Hollow",
+        "src": "/music/remnants-of-the-hollow/Remnants of the Hollow.mp3",
+        "featured": true
+      },
+      {
+        "id": "remnants-of-the-hollow-enchanted-forest",
+        "title": "Enchanted Forest",
+        "src": "/music/remnants-of-the-hollow/Enchanted Forest.mp3",
+        "featured": true
+      },
+      {
+        "id": "remnants-of-the-hollow-game-over",
+        "title": "Game Over",
+        "src": "/music/remnants-of-the-hollow/Game Over.mp3",
+        "featured": true
+      }
+    ]
+  },
+  {
+    "id": "pull-it",
+    "title": "Pull It! OST",
+    "artist": "Gonzalo Ames",
+    "cover": "/music/pull-it/Icon.png",
+    "description": "Roblox game about fishing!",
+    "year": 2026,
+    "category": "Game Soundtrack",
+    "genre": "Ambient",
+    "robloxUrl": "https://www.roblox.com/games/139994261919619/Pull-It#!/about",
+    "tracks": [
+      {
+        "id": "pull-it",
+        "title": "Zone 1",
+        "src": "/music/pull-it/Pull It.mp3",
+        "artist": "Gonzalo Ames",
+        "cover": "/music/pull-it/Icon.png",
+        "description": "Relaxing track for the first zone.",
+        "genre": "Ambient",
+        "featured": false
+      }
+    ]
+  },
+  {
+    "id": "my-pc-store",
+    "title": "My PC Store OST",
+    "artist": "Gonzalo Ames",
+    "cover": "/music/my-pc-store/my-pc-store.webp",
+    "description": "Original soundtrack for My PC Store.",
+    "year": 2026,
+    "category": "Game Soundtrack",
+    "tracks": [
+      {
+        "id": "my-pc-store-background",
+        "title": "Background",
+        "src": "/music/my-pc-store/background.mp3",
+        "featured": false
+      }
+    ]
+  },
+  {
+    "id": "turning-lie",
+    "title": "Turning Lie OST",
+    "artist": "Gonzalo Ames",
+    "cover": "/music/turning-lie/Turning-Lie.png",
+    "description": "Original soundtrack for Turning Lie.",
+    "year": 2026,
+    "category": "Game Soundtrack",
+    "tracks": [
+      {
+        "id": "turning-lie-investigation",
+        "title": "Investigation",
+        "src": "/music/turning-lie/Investigation.mp3",
+        "featured": false
+      },
+      {
+        "id": "turning-lie-interrogation",
+        "title": "Interrogation",
+        "src": "/music/turning-lie/Interrogation.mp3",
+        "featured": false
+      },
+      {
+        "id": "turning-lie-cornering",
+        "title": "Cornering",
+        "src": "/music/turning-lie/Cornering.mp3",
+        "featured": false
+      }
+    ]
+  },
+  {
+    "id": "let-down-your-hair",
+    "title": "Let down your hair! OST",
+    "artist": "Gonzalo Ames",
+    "cover": "/music/let-down-your-hair/hair.png",
+    "description": "Original soundtrack for Let Your Hair Down.",
+    "year": 2026,
+    "category": "Game Soundtrack",
+    "itchUrl": "https://wannibemanisha.itch.io/let-your-hair-down",
+    "tracks": [
+      {
+        "id": "hair-title-screen",
+        "title": "Title Screen",
+        "src": "/music/let-down-your-hair/hair-title-screen.mp3",
+        "featured": false
+      },
+      {
+        "id": "hair-ambient",
+        "title": "Ambient",
+        "src": "/music/let-down-your-hair/hair-ambient.mp3",
+        "featured": false
+      }
+    ]
+  },
+  {
+    "id": "catfishing-ost",
+    "title": "Catfishing OST",
+    "artist": "Gonzalo Ames",
+    "cover": "/music/catfishing/catfishing.png",
+    "description": "OST for Catfishing.",
+    "year": 2026,
+    "category": "Game Soundtrack",
+    "tracks": [
+      {
+        "id": "glasswater",
+        "title": "Glasswater",
+        "src": "/music/catfishing/Glasswater.mp3",
+        "featured": false
+      }
+    ]
+  },
+  {
+    "id": "undertale",
+    "title": "Undertale Orchestral",
+    "artist": "Gonzalo Ames",
+    "cover": "/music/undertale-orchestral/undertale-orchestral.png",
+    "description": "Orchestral version of the Undertale OST.",
+    "year": 2026,
+    "category": "Orchestral Arrangement",
+    "tracks": [
+      {
+        "id": "once-upon-a-time",
+        "title": "Once Upon a Time",
+        "src": "/music/undertale-orchestral/once-upon-a-time.wav",
+        "featured": false
+      }
+    ]
+  },
+  {
+    "id": "rain-ost",
+    "title": "The Rain, The River OST",
+    "artist": "Gonzalo Ames",
+    "cover": "/music/the-rain-the-river/the-rain-the-river.png",
+    "description": "Themes and scenes from a colorful fantasy world.",
+    "year": 2026,
+    "category": "Fantasy Soundtrack",
+    "tracks": [
+      {
+        "id": "tlalocan",
+        "title": "Tlalocan",
+        "src": "/music/the-rain-the-river/Tlalocan.mp3",
+        "featured": false
+      },
+      {
+        "id": "teotihuacan",
+        "title": "Teotihuacan",
+        "src": "/music/the-rain-the-river/Teotihuacan.mp3",
+        "featured": false
+      },
+      {
+        "id": "village",
+        "title": "Village",
+        "src": "/music/the-rain-the-river/Village.mp3",
+        "featured": false
+      }
+    ]
+  }
 ]
