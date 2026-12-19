@@ -62,11 +62,45 @@
     ]
   },
   {
+    "id": "hanan-pacha",
+    "title": "Hanan Pacha",
+    "artist": "Gonzalo Ames",
+    "cover": "/music/hanan-pacha/IMG_8898.png",
+    "description": "OST for my game jam game, Hanan Pacha! Includes native peruvian elements and instruments.",
+    "year": 2026,
+    "category": "Game Soundtrack",
+    "featured": false,
+    "itchUrl": "https://aneks.itch.io/hanan-pacha",
+    "tracks": [
+      {
+        "id": "ruined-temple",
+        "title": "Ruined Temple",
+        "src": "/music/hanan-pacha/Ruined Temple.mp3",
+        "description": "Track for the first zone (tutorial).",
+        "genres": [
+          "Ambient",
+          "Native"
+        ]
+      },
+      {
+        "id": "hanan-pacha",
+        "title": "Hanan Pacha",
+        "src": "/music/hanan-pacha/Hanan Pacha.mp3",
+        "artist": "Gonzalo Ames",
+        "description": "Track for the main map. Poor quality due to deadline.",
+        "genres": [
+          "Ambient",
+          "Native"
+        ]
+      }
+    ]
+  },
+  {
     "id": "my-pc-store",
     "title": "Build a PC OST",
     "artist": "Gonzalo Ames",
     "cover": "/music/my-pc-store/my-pc-store.webp",
-    "description": "Original soundtrack for My PC Store.",
+    "description": "Original soundtrack for Build a PC.",
     "year": 2026,
     "category": "Game Soundtrack",
     "featured": false,
