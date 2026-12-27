@@ -1,3 +1,8 @@
+---
+const discordId = import.meta.env.PUBLIC_DISCORD_USER_ID?.trim() ?? '';
+const discordProfile = /^\d{17,20}$/.test(discordId) ? `https://discord.com/users/${discordId}` : null;
+---
+
 <section class="contact-section" id="contact">
   <div class="contact-card" data-reveal="scale">
     <div class="contact-heading">
@@ -62,11 +67,22 @@
       </label>
 
       <div class="form-footer">
-        <p class="form-status" data-form-status aria-live="polite"></p>
+        <div>
+          {discordProfile && (
+            <div class="discord-contact">
+              <a href={discordProfile} target="_blank" rel="noopener noreferrer">
+                <img src="/svgs/discord.svg" width="18" height="18" alt="" />
+                Contact via Discord
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9m8 0v6H5V5h6"/></svg>
+              </a>
+            </div>
+          )}
+        </div>
         <button type="submit" data-submit-button>
           <span>Submit</span>
         </button>
       </div>
+      <p class="form-status" data-form-status aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -285,6 +301,69 @@
     font-size: 0.88rem;
   }
 
+  .discord-contact {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: .45rem;
+    color: rgba(255, 255, 255, .6);
+    font-size: .82rem;
+  }
+
+  .form-footer:has(.discord-contact) { margin-top: 1.25rem; }
+  .discord-contact::before {
+    content: 'Prefer a direct conversation?';
+    position: absolute;
+    bottom: calc(100% + .45rem);
+    left: 0;
+    color: var(--main-color-2);
+  }
+
+  .discord-contact a {
+    --discord-purple: #5865F2;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    padding: .85rem 1rem;
+    border: 0;
+    box-shadow: inset 0 0 0 1px var(--discord-purple);
+    border-radius: 999px;
+    color: #f4f3ff;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .discord-contact a::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--discord-purple);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s ease;
+  }
+
+  .discord-contact a:hover, .discord-contact a:focus-visible {
+    color: #000;
+  }
+
+  .discord-contact a:is(:hover, :focus-visible)::before { transform: scaleX(1); }
+  .discord-contact img { transition: filter .3s ease; }
+  .discord-contact a:is(:hover, :focus-visible) img {
+    filter: brightness(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .discord-contact a::before, .discord-contact img { transition: none; }
+  }
+  .form-status:empty { display: none; }
+
   .form-status--success {
     color: var(--main-color-2);
   }
@@ -351,5 +430,7 @@
     .form-footer button {
       width: 100%;
     }
+
+    .discord-contact a { width: 100%; }
   }
 </style>

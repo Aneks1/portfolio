@@ -1,11 +1,12 @@
 ﻿---
 import Navbar from './Navbar.astro';
+import HeroHud from './HeroHud.astro';
 import Announcement from './Announcement.astro';
 const { links = [] } = Astro.props;
 ---
 
 <section class="hero" id="home">
-  <Announcement/>
+  <!-- <Announcement/> -->
   <canvas id="hero-background"></canvas>
   <div class="hero-wrapper">
     <Navbar links={links} />
@@ -27,6 +28,7 @@ const { links = [] } = Astro.props;
         <a class="cta ghost" href="#contact">Contact me</a>
       </div>
     </div>
+    <HeroHud />
   </div>
 </section>
 
@@ -101,6 +103,7 @@ const { links = [] } = Astro.props;
         canvas.classList.add('revealed')
         await sleep(1500);
         document.documentElement.classList.remove("scroll-locked")
+        canvas.closest('.hero')?.classList.add('hero-opening-complete')
     }
 
     typewriter();
@@ -347,7 +350,7 @@ const { links = [] } = Astro.props;
       align-items: stretch;
       justify-content: stretch;
       gap: 0;
-      padding: 0.5rem 1rem 1rem;
+      padding: 0.5rem 1rem 6.75rem;
     }
 
     .hero-inner {

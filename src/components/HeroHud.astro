@@ -1,0 +1,194 @@
+---
+const discordId = import.meta.env.PUBLIC_DISCORD_USER_ID?.trim() ?? '';
+---
+
+<div class="hero-hud" data-hero-hud data-discord-id={discordId}>
+  <div class="hud-row">
+    <span class="hud-label">Local time - Lima</span>
+    <time data-lima-time>--:--:--</time>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </div>
+  <div class="hud-row" data-presence="unavailable">
+    <span class="hud-label">Discord Status</span>
+    <span data-discord-status data-discord-presence-value role="status">Unavailable</span>
+  </div>
+</div>
+
+<script>
+  const hud = document.querySelector<HTMLElement>('[data-hero-hud]');
+  const time = hud?.querySelector('time');
+  const id = hud?.dataset.discordId ?? '';
+  const formatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+  });
+  const labels = { online: 'Online', idle: 'Idle', dnd: 'Do not disturb', offline: 'Offline', unavailable: 'Unavailable' };
+  let socket: WebSocket | undefined;
+  let clock: number | undefined;
+  let heartbeat: number | undefined;
+  let retry: number | undefined;
+  let timeout: number | undefined;
+  let attempts = 0;
+
+  function showPresence(value: keyof typeof labels) {
+    document.querySelectorAll<HTMLElement>('[data-discord-presence-value]').forEach((status) => {
+      status.textContent = labels[value];
+      if (status.parentElement) status.parentElement.dataset.presence = value;
+    });
+  }
+
+  function tick() {
+    const now = new Date();
+    if (!time) return;
+    time.textContent = formatter.format(now);
+    time.dateTime = now.toISOString();
+  }
+
+  function retryConnection() {
+    showPresence('unavailable');
+    retry = window.setTimeout(connect, Math.min(1000 * 2 ** attempts++, 30_000));
+  }
+
+  function connect() {
+    let connection: WebSocket;
+    try {
+      connection = new WebSocket('wss://api.lanyard.rest/socket');
+    } catch {
+      retryConnection();
+      return;
+    }
+    socket = connection;
+    timeout = window.setTimeout(() => connection.close(), 12_000);
+    connection.onmessage = ({ data }) => {
+      if (socket !== connection) return;
+      let message;
+      try { message = JSON.parse(data); } catch { return; }
+      if (message?.op === 1) {
+        const interval = message.d?.heartbeat_interval;
+        if (!Number.isFinite(interval) || interval <= 0) return;
+        connection.send(JSON.stringify({ op: 2, d: { subscribe_to_id: id } }));
+        clearInterval(heartbeat);
+        heartbeat = window.setInterval(() => {
+          if (connection.readyState === WebSocket.OPEN) connection.send(JSON.stringify({ op: 3 }));
+        }, interval);
+      } else if (message?.op === 0 && ['INIT_STATE', 'PRESENCE_UPDATE'].includes(message.t)) {
+        clearTimeout(timeout);
+        attempts = 0;
+        const value = message.d?.discord_status;
+        showPresence(value === 'online' || value === 'idle' || value === 'dnd' || value === 'offline' ? value : 'unavailable');
+      }
+    };
+    connection.onerror = () => connection.close();
+    connection.onclose = () => {
+      if (socket !== connection) return;
+      socket = undefined;
+      clearInterval(heartbeat);
+      clearTimeout(timeout);
+      retryConnection();
+    };
+  }
+
+  function start() {
+    tick();
+    clock = window.setInterval(tick, 1000);
+    if (/^\d{17,20}$/.test(id)) connect();
+  }
+
+  if (hud) {
+    start();
+    window.addEventListener('pagehide', () => {
+      clearInterval(clock);
+      clearInterval(heartbeat);
+      clearTimeout(timeout);
+      clearTimeout(retry);
+      const connection = socket;
+      socket = undefined;
+      connection?.close();
+    });
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) {
+        attempts = 0;
+        showPresence('unavailable');
+        start();
+      }
+    });
+  }
+</script>
+
+<style>
+  .hero-hud {
+    position: absolute;
+    right: 2rem;
+    left: 2rem;
+    bottom: 3rem;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: .9rem;
+    text-align: right;
+    font-size: clamp(.95rem, 3vw, 1.25rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  :global(.hero-opening-complete) .hero-hud {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .hud-row {
+    position: relative;
+    display: grid;
+    gap: .15rem;
+    padding-right: 1.4rem;
+  }
+  .hud-label {
+    color: rgba(255, 255, 255, .55);
+    font-size: clamp(.62rem, 2vw, .75rem);
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .hud-row svg, .hud-row[data-presence]::after {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    translate: 0 -50%;
+  }
+  .hud-row:first-child {
+    padding-right: 0;
+    padding-left: 1.6rem;
+    text-align: left;
+  }
+  .hud-row svg { right: auto; left: 0; width: 1.15rem; color: #fff; }
+  .hud-row[data-presence]::after {
+    content: '';
+    right: .2rem;
+    width: .52rem;
+    height: .52rem;
+    border-radius: 50%;
+    color: var(--presence-color, #80848e);
+    background: currentColor;
+    animation: presence-pulse 2.4s ease-out infinite;
+  }
+  [data-presence='online'] { --presence-color: #23a55a; }
+  [data-presence='idle'] { --presence-color: #f0b232; }
+  [data-presence='dnd'] { --presence-color: #f23f43; }
+  @keyframes presence-pulse {
+    from { box-shadow: 0 0 0 0 currentColor; }
+    to { box-shadow: 0 0 0 .28rem transparent; }
+  }
+  @media (max-width: 768px) {
+    .hero-hud { right: 1rem; left: 1rem; bottom: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-hud { transition: none; transform: none; }
+    .hud-row[data-presence]::after { animation: none; }
+  }
+</style>
