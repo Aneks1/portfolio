@@ -39,29 +39,6 @@
     ]
   },
   {
-    "id": "pull-it",
-    "title": "Pull It! OST",
-    "artist": "Gonzalo Ames",
-    "cover": "/music/pull-it/Icon.png",
-    "description": "Roblox game about fishing!",
-    "year": 2026,
-    "category": "Game Soundtrack",
-    "featured": false,
-    "robloxUrl": "https://www.roblox.com/games/139994261919619/Pull-It#!/about",
-    "tracks": [
-      {
-        "id": "pull-it",
-        "title": "Zone 1",
-        "src": "/music/pull-it/Pull It.mp3",
-        "artist": "Gonzalo Ames",
-        "description": "Relaxing track for the first zone.",
-        "genres": [
-          "Ambient"
-        ]
-      }
-    ]
-  },
-  {
     "id": "hanan-pacha",
     "title": "Hanan Pacha",
     "artist": "Gonzalo Ames",
@@ -96,27 +73,6 @@
     ]
   },
   {
-    "id": "my-pc-store",
-    "title": "Build a PC OST",
-    "artist": "Gonzalo Ames",
-    "cover": "/music/my-pc-store/my-pc-store.webp",
-    "description": "Original soundtrack for Build a PC.",
-    "year": 2026,
-    "category": "Game Soundtrack",
-    "featured": false,
-    "robloxUrl": "https://www.roblox.com/games/124383051659240/Build-a-PC",
-    "tracks": [
-      {
-        "id": "my-pc-store-background",
-        "title": "Background",
-        "src": "/music/my-pc-store/background.mp3",
-        "genres": [
-          "Ambient"
-        ]
-      }
-    ]
-  },
-  {
     "id": "turning-lie",
     "title": "Turning Lie OST",
     "artist": "Gonzalo Ames",
@@ -141,6 +97,28 @@
         "id": "turning-lie-cornering",
         "title": "Cornering",
         "src": "/music/turning-lie/Cornering.mp3"
+      }
+    ]
+  },
+  {
+    "id": "deep-nightmates",
+    "title": "Deep Nightmares",
+    "artist": "Gonzalo Ames",
+    "cover": "/music/deep-nightmares/Deep Nightmares.mp3",
+    "description": "Music for the Roblox experience: Deep Nightmares",
+    "year": 2026,
+    "category": "Game Soundtrack",
+    "featured": false,
+    "tracks": [
+      {
+        "id": "deep-nightmates",
+        "title": "Deep Nightmares",
+        "src": "/music/deep-nightmares/Deep Nightmares.mp3",
+        "artist": "Gonzalo Ames",
+        "description": "Main theme for Deep Nightmares",
+        "genres": [
+          "Dark Orchestral"
+        ]
       }
     ]
   },
@@ -172,6 +150,50 @@
           "Fantasy",
           "Medieval",
           "Orchestral"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pull-it",
+    "title": "Pull It! OST",
+    "artist": "Gonzalo Ames",
+    "cover": "/music/pull-it/Icon.png",
+    "description": "Roblox game about fishing!",
+    "year": 2026,
+    "category": "Game Soundtrack",
+    "featured": false,
+    "robloxUrl": "https://www.roblox.com/games/139994261919619/Pull-It#!/about",
+    "tracks": [
+      {
+        "id": "pull-it",
+        "title": "Zone 1",
+        "src": "/music/pull-it/Pull It.mp3",
+        "artist": "Gonzalo Ames",
+        "description": "Relaxing track for the first zone.",
+        "genres": [
+          "Ambient"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "my-pc-store",
+    "title": "Build a PC OST",
+    "artist": "Gonzalo Ames",
+    "cover": "/music/my-pc-store/my-pc-store.webp",
+    "description": "Original soundtrack for Build a PC.",
+    "year": 2026,
+    "category": "Game Soundtrack",
+    "featured": false,
+    "robloxUrl": "https://www.roblox.com/games/124383051659240/Build-a-PC",
+    "tracks": [
+      {
+        "id": "my-pc-store-background",
+        "title": "Background",
+        "src": "/music/my-pc-store/background.mp3",
+        "genres": [
+          "Ambient"
         ]
       }
     ]
