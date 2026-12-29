@@ -52,7 +52,7 @@ const { links = [] } = Astro.props;
         x: canvas.getBoundingClientRect().width,
         y: canvas.getBoundingClientRect().height
       },
-      amount: 2000,
+      amount: window.matchMedia('(max-width: 768px)').matches ? 750 : 2000,
       size: particulab.range(2,2),
       depth: particulab.range(200, 1000),
       depthVelocity: particulab.range(0,0),
@@ -362,12 +362,7 @@ const { links = [] } = Astro.props;
     }
 
     .hero-title {
-      display: flex;
       max-width: 100%;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: center;
-      column-gap: 0.22em;
       font-size: clamp(2.1rem, 9.5vw, 3.5rem);
       line-height: 1.15;
     }
