@@ -1,0 +1,168 @@
+---
+import type { MarkdownLayoutProps } from 'astro';
+import Layout from './Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+type Props = MarkdownLayoutProps<{ title: string; version?: string; effectiveDate?: string; description?: string }>;
+const { frontmatter, headings } = Astro.props;
+const { title, version, effectiveDate, description } = frontmatter;
+const path = Astro.url.pathname.replace(/\/$/, '');
+const sections = headings.filter(({ depth }) => depth >= 2 && depth <= 4);
+const hasH1 = headings.some(({ depth }) => depth === 1);
+const alternate = path === '/terms'
+  ? { href: '/privacy', label: 'Privacy Policy' }
+  : { href: '/terms', label: 'Terms of Service' };
+---
+
+<Layout title={`${title} | Aneks`} description={description ?? `Read the ${title} for Aneks.`} canonical={`https://aneks1.vercel.app${path}`}>
+  <div class="legal-page">
+    <header class="legal-nav">
+      <Navbar links={[{ label: 'Home', href: '/' }]} />
+    </header>
+    <main>
+      <header class="legal-header">
+        <p class="eyebrow">Legal</p>
+        {hasH1 ? <p class="document-title">{title}</p> : <h1 class="document-title">{title}</h1>}
+        <dl class="metadata">
+          {version && <div><dt>Version</dt><dd>{version}</dd></div>}
+          {effectiveDate && <div><dt>Effective date</dt><dd>{effectiveDate}</dd></div>}
+        </dl>
+      </header>
+      <div class:list={['legal-columns', { 'has-toc': sections.length }]}>
+        {sections.length > 0 && (
+          <aside class="legal-sidebar">
+            <nav class="desktop-toc" aria-label="Table of contents">
+              <p>On this page</p>
+              <ul>{sections.map(({ depth, slug, text }) => <li data-depth={depth}><a data-legal-heading href={`#${slug}`}>{text}</a></li>)}</ul>
+            </nav>
+            <details class="mobile-toc">
+              <summary>On this page</summary>
+              <nav aria-label="Table of contents">
+                <ul>{sections.map(({ depth, slug, text }) => <li data-depth={depth}><a data-legal-heading href={`#${slug}`}>{text}</a></li>)}</ul>
+              </nav>
+            </details>
+          </aside>
+        )}
+        <div class="legal-reading">
+          <article class:list={['legal-markdown', { 'has-document-heading': hasH1 }]} aria-label={title}>
+            <slot />
+          </article>
+          <nav class="legal-switch" aria-label="Legal documents"><a href={alternate.href}>{alternate.label} →</a></nav>
+        </div>
+      </div>
+    </main>
+    <Footer copyright={`© ${new Date().getFullYear()} Gonzalo Ames`} />
+  </div>
+</Layout>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-legal-heading]')];
+  const headings = [...document.querySelectorAll<HTMLElement>('.legal-markdown :is(h2,h3,h4)[id]')];
+  const nav = document.querySelector('.legal-nav');
+  if (headings.length && nav && 'IntersectionObserver' in window) {
+    let observer: IntersectionObserver | undefined;
+    function observe() {
+      observer?.disconnect();
+      const offset = Math.ceil(nav!.getBoundingClientRect().height + 24);
+      observer = new IntersectionObserver(() => {
+        const active = headings.findLast((heading) => heading.getBoundingClientRect().top <= offset + 1);
+        links.forEach((link) => {
+          if (active && link.getAttribute('href') === '#' + active.id) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      }, { rootMargin: `-${offset}px 0px 0px 0px` });
+      headings.forEach((heading) => observer?.observe(heading));
+    }
+    observe();
+    window.addEventListener('resize', observe);
+  }
+</script>
+
+<style>
+  .legal-page {
+    --legal-nav-offset: 5.25rem;
+    max-width: 74rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 3rem);
+  }
+  .legal-nav {
+    position: sticky;
+    z-index: 5;
+    top: 0;
+    background: #090909;
+  }
+  .legal-nav :global(.navbar) { position: relative; padding-inline: 0; opacity: 1; animation: none; }
+  .legal-nav :global(.menu-toggle) { display: none; }
+  .legal-nav :global(.nav-links) {
+    position: static;
+    display: flex;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .legal-nav :global(.nav-links a) {
+    display: inline-block;
+    padding: .55rem 1rem;
+    border: 0;
+    background: linear-gradient(to right, var(--main-color-1), var(--main-color-2));
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  @media (forced-colors: active) {
+    .legal-nav :global(.nav-links a) { background: none; -webkit-text-fill-color: LinkText; }
+  }
+  .legal-header { padding-block: clamp(2rem, 5vw, 4rem) 1.5rem; border-bottom: 1px solid #ffffff20; }
+  .eyebrow { margin: 0 0 .6rem; color: var(--main-color-2); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; }
+  .document-title { margin: 0; font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; }
+  .metadata { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 1rem 0 0; font-size: .9rem; }
+  .metadata div { display: flex; gap: .5rem; }
+  .metadata dt { color: #b7b2d7; }
+  .metadata dd { margin: 0; }
+  .legal-columns { padding-block: 2rem 3rem; }
+  .legal-columns.has-toc { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); }
+  .legal-reading { min-width: 0; max-width: 72ch; }
+  .legal-sidebar { position: sticky; top: var(--legal-nav-offset); align-self: start; max-height: calc(100dvh - var(--legal-nav-offset) - 1rem); overflow-y: auto; }
+  .desktop-toc p { margin: 0 0 .6rem; font-weight: 600; }
+  .legal-sidebar ul { margin: 0; padding: 0; list-style: none; }
+  .legal-sidebar li[data-depth='3'] { padding-left: .8rem; }
+  .legal-sidebar li[data-depth='4'] { padding-left: 1.6rem; }
+  .legal-sidebar a { display: block; padding: .35rem .2rem; color: #c4c1cf; font-size: .86rem; line-height: 1.4; text-decoration: none; }
+  .legal-sidebar a:hover, .legal-sidebar a[aria-current], .legal-switch a { color: var(--main-color-2); }
+  .mobile-toc { display: none; }
+  .legal-switch { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #ffffff20; }
+  .legal-page :global(:focus-visible) { outline: 2px solid var(--main-color-2); outline-offset: 2px; }
+  .legal-markdown { color: #d6d3df; line-height: 1.75; overflow-wrap: anywhere; }
+  .legal-markdown :global(:is(h1,h2,h3,h4)) { color: #f4f3ff; line-height: 1.3; margin: 1.75em 0 .5em; scroll-margin-top: var(--legal-nav-offset); }
+  .legal-markdown :global(h1) { font-size: 1.65rem; }
+  .legal-markdown :global(h2) { font-size: 1.4rem; }
+  .legal-markdown :global(h3) { font-size: 1.17rem; }
+  .legal-markdown :global(h4) { font-size: 1rem; }
+  .has-document-heading :global(h1:first-child) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .legal-markdown :global(p:first-child) { margin-top: 0; }
+  .legal-markdown :global(:is(ul,ol)) { padding-inline-start: 1.45em; }
+  .legal-markdown :global(li + li) { margin-top: .3em; }
+  .legal-markdown :global(li :is(ul,ol)) { margin-block: .35em; }
+  .legal-markdown :global(strong) { color: #f4f3ff; }
+  .legal-markdown :global(em) { font-style: italic; }
+  .legal-markdown :global(a) { color: var(--main-color-2); text-underline-offset: .2em; }
+  .legal-markdown :global(blockquote) { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 2px solid var(--main-color-2); }
+  .legal-markdown :global(table) { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+  .legal-markdown :global(:is(th,td)) { padding: .5rem .75rem; border: 1px solid #ffffff25; text-align: start; }
+  .legal-markdown :global(hr) { margin-block: 2rem; border: 0; border-top: 1px solid #ffffff20; }
+  @media (max-width: 768px) {
+    .legal-page { --legal-nav-offset: 4.5rem; }
+    .legal-columns.has-toc { display: block; }
+    .legal-sidebar { position: static; max-height: none; overflow: visible; margin-bottom: 1.5rem; }
+    .desktop-toc { display: none; }
+    .mobile-toc { display: block; }
+    .mobile-toc summary { cursor: pointer; color: var(--main-color-2); padding-block: .45rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html:has(.legal-page)) { scroll-behavior: auto; }
+  }
+</style>

@@ -1,12 +1,16 @@
 ---
 const { copyright, links = [] } = Astro.props;
+const footerLinks = [...links, ...[
+  { href: '/terms', label: 'Terms of Service' },
+  { href: '/privacy', label: 'Privacy Policy' },
+].filter((legalLink) => !links.some((link: { href: string }) => link.href === legalLink.href))];
 ---
 
 <footer class="footer">
   <span>{copyright}</span>
-  {links.length > 0 && (
+  {footerLinks.length > 0 && (
     <ul class="footer-links">
-      {links.map((link) => (
+      {footerLinks.map((link) => (
         <li><a href={link.href}>{link.label}</a></li>
       ))}
     </ul>
@@ -28,6 +32,8 @@ const { copyright, links = [] } = Astro.props;
   .footer-links {
     list-style: none;
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 1rem;
     margin: 0;
     padding: 0;

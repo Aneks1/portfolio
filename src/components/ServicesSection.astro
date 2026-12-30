@@ -11,7 +11,7 @@ const {
 <section class="section" id="services">
   <div class="section-header" data-reveal>
     <h2>{title}</h2>
-    {description && <p>{description}</p>}
+    <p>{description}{description && ' '}<a class="terms-link" href="/terms">Terms of Service</a> apply to all services.</p>
   </div>
   <div class="services-grid">
     {services.map((service, index) => (
@@ -79,6 +79,8 @@ for(const card of document.querySelectorAll(".service-card") as NodeListOf<HTMLD
     max-width: 640px;
     margin: 0 auto;
   }
+
+  .terms-link { color: var(--main-color-2); text-underline-offset: .2em; }
 
   h2 {
     margin: 0;
