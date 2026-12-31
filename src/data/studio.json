@@ -1,23 +1,66 @@
 [
   {
-    "brand": "Example Brand",
-    "model": "Studio Headphones",
+    "brand": "Schecter",
+    "model": "Synyster Custom-S — Black & Gold",
+    "category": "Electric Guitar",
+    "description": "My go-to guitar for heavy riffs, expressive solos and powerful lead performances. Its Sustainiac pickup also opens up creative possibilities for atmospheric textures.",
+    "image": "/studio/Synyster Custom-S.Gloss Black with Gold Pinstripes.02.webp",
+    "url": "https://www.schecterguitars.com/Synyster-Custom-S_2?quantity=1&custitem_color_master_list=1108"
+  },
+  {
+    "brand": "Novation",
+    "model": "Launchkey mk4 37",
+    "category": "MIDI Controller",
+    "description": "My main composition tool for recording melodies, developing harmonies, programming virtual instruments and controlling expression throughout my arrangements.",
+    "image": "/studio/novation-launchkey-37-01.webp",
+    "url": "https://us.novationmusic.com/products/launchkey-37"
+  },
+  {
+    "brand": "Beyerdynamic",
+    "model": "DT 900 PRO X",
     "category": "Monitoring",
-    "description": "Placeholder for your headphones and how you use them in the studio.",
-    "url": "https://example.com/"
+    "description": "My primary reference headphones for mixing, balancing instruments, evaluating stereo imaging and refining the details of my productions.",
+    "image": "/studio/BEYERDYNAMIC-DT900-PRO-X-AUDIFONOS-600x600.webp",
+    "url": "https://global.beyerdynamic.com/p/dt-900-pro-x"
   },
   {
-    "brand": "Example Brand",
-    "model": "Audio Interface",
-    "category": "Recording",
-    "description": "Placeholder for your audio interface and its role in your recording setup.",
-    "url": "https://example.com/"
+    "brand": "Focusrite",
+    "model": "Scarlett 2i2 4th Gen",
+    "category": "Audio Interface",
+    "description": "The heart of my recording setup, connecting my instruments to my digital production environment.",
+    "image": "/studio/Focusrite-Scarlett-2i2-4ta-Generacion-Interfaz-de-Audio-USB.webp",
+    "url": "https://focusrite.com/products/scarlett-2i2"
   },
   {
-    "brand": "Example Brand",
-    "model": "MIDI Controller",
-    "category": "Instruments",
-    "description": "Placeholder for the controller you use to sketch and arrange music.",
-    "url": "https://example.com/"
+    "brand": "Ibanez",
+    "model": "SRMS805",
+    "category": "Electric Bass",
+    "description": "My five-string multiscale bass, used to record expressive basslines and provide a powerful low-end foundation across different musical genres.",
+    "image": "/studio/SRMS805DTW_01.jpg",
+    "url": "https://www.ibanez.com/usa/products/detail/srms805_1p_04.html"
+  },
+  {
+    "brand": "Ibanez",
+    "model": "JEMJR",
+    "category": "Electric Guitar",
+    "description": "A versatile guitar for melodic leads, technical passages, clean arrangements and expressive tremolo techniques.",
+    "image": "/studio/40-1.webp",
+    "url": "https://www.ibanez.com/usa/products/detail/jemjr_1p_03.html"
+  },
+  {
+    "brand": "Ibanez",
+    "model": "GRG121DX",
+    "category": "Electric Guitar",
+    "description": "My first guitar. Dedicated for alternate tunings, heavy rhythm recordings and experimentation with aggressive guitar tones.",
+    "image": "/studio/w=1500,h=1500,fit=cover.webp",
+    "url": "https://www.ibanez.com/usa/products/detail/grg121dx_2y_05.html"
+  },
+  {
+    "brand": "Ableton",
+    "model": "Live 12",
+    "category": "DAW",
+    "description": "My primary creative environment for composing, arranging, recording, sound design and mixing original music.",
+    "image": "/studio/Ableton-Live-Software-Activation-Instructions-featured-image.jpg",
+    "url": "https://www.ableton.com/en/live/"
   }
 ]
