@@ -21,7 +21,7 @@ export const serviceList = [
     title: 'Ambient Textures & Loops',
     icon: 'water.svg',
     priceLabel: '/min',
-    price: '$10',
+    price: '$15',
     description:
       'Immersive soundscapes for exploration, menus, horror environments, and atmospheric experiences.',
     features: [
@@ -31,6 +31,7 @@ export const serviceList = [
       'Mixing & mastering',
       'Commercial-use license for one project',
       'Unlimited revisions',
+      'Commercial License'
     ],
     action: 'Request Ambient Audio',
   },
@@ -38,7 +39,7 @@ export const serviceList = [
     title: 'Original Music Composition',
     icon: 'music-note-beamed.svg',
     priceLabel: '/min',
-    price: '$15',
+    price: '$20',
     description:
       'A fully original composition written around your game’s emotion, gameplay, and artistic direction—never templates or stock music.',
     features: [
@@ -49,6 +50,7 @@ export const serviceList = [
       'Mixing & mastering',
       'Commercial-use license',
       'Unlimited revisions',
+      'Commercial License'
     ],
     action: 'Commission a Track',
   },

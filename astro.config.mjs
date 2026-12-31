@@ -14,7 +14,7 @@ export default defineConfig({
       name: 'prerender-legal-markdown',
       hooks: {
         'astro:route:setup': ({ route }) => {
-          if (route.pattern.test('/terms') || route.pattern.test('/privacy')) {
+          if (/^src\/pages\/(?:terms(?:\/index)?|privacy|licensing\/index)\.md$/.test(route.component)) {
             route.prerender = true;
           }
         },

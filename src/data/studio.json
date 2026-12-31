@@ -1,0 +1,23 @@
+[
+  {
+    "brand": "Example Brand",
+    "model": "Studio Headphones",
+    "category": "Monitoring",
+    "description": "Placeholder for your headphones and how you use them in the studio.",
+    "url": "https://example.com/"
+  },
+  {
+    "brand": "Example Brand",
+    "model": "Audio Interface",
+    "category": "Recording",
+    "description": "Placeholder for your audio interface and its role in your recording setup.",
+    "url": "https://example.com/"
+  },
+  {
+    "brand": "Example Brand",
+    "model": "MIDI Controller",
+    "category": "Instruments",
+    "description": "Placeholder for the controller you use to sketch and arrange music.",
+    "url": "https://example.com/"
+  }
+]

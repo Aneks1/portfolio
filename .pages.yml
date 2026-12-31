@@ -5,7 +5,28 @@ media:
     output: /music
     categories: [image, audio]
 
+  - name: studio
+    label: Studio product images
+    input: public/studio
+    output: /studio
+    categories: [image]
+
 content:
+  - name: studio_gear
+    label: My Studio
+    type: file
+    path: src/data/studio.json
+    list: true
+    fields:
+      - { name: brand, type: string, required: true }
+      - { name: model, type: string, required: true }
+      - { name: category, type: string, required: true }
+      - { name: description, type: text }
+      - name: image
+        type: image
+        options: { media: studio }
+      - { name: url, label: Product URL, type: string }
+
   - name: music_catalog
     label: Music catalog
     type: file

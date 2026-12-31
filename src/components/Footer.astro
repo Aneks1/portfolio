@@ -3,6 +3,7 @@ const { copyright, links = [] } = Astro.props;
 const footerLinks = [...links, ...[
   { href: '/terms', label: 'Terms of Service' },
   { href: '/privacy', label: 'Privacy Policy' },
+  { href: '/licensing', label: 'Licensing' },
 ].filter((legalLink) => !links.some((link: { href: string }) => link.href === legalLink.href))];
 ---
 

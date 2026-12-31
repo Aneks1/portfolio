@@ -150,6 +150,15 @@ const alternate = path === '/terms'
   .legal-markdown :global(strong) { color: #f4f3ff; }
   .legal-markdown :global(em) { font-style: italic; }
   .legal-markdown :global(a) { color: var(--main-color-2); text-underline-offset: .2em; }
+  .legal-markdown :global(a[href='/licensing/request']) {
+    display: inline-block;
+    padding: .7rem 1.15rem;
+    border: 1px solid var(--main-color-2);
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .legal-markdown :global(a[href='/licensing/request']:hover) { background: var(--main-color-2); color: #090909; }
   .legal-markdown :global(blockquote) { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 2px solid var(--main-color-2); }
   .legal-markdown :global(table) { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
   .legal-markdown :global(:is(th,td)) { padding: .5rem .75rem; border: 1px solid #ffffff25; text-align: start; }

@@ -1,0 +1,197 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import { platforms, licenseTypes, limits } from '../../data/license-request';
+export const prerender = true;
+---
+
+<Layout title="Request a License Certificate | Aneks" description="Request documentation for the usage rights already agreed for your commissioned music." canonical="https://aneks1.vercel.app/licensing/request">
+  <main class="application">
+    <a href="/licensing">← Music Licensing</a>
+    <header>
+      <p class="eyebrow">Licensing application</p>
+      <h1>Request a license certificate</h1>
+      <p>Document the usage rights already agreed for your commissioned music.</p>
+    </header>
+    <noscript><p>Enable JavaScript to submit this application.</p></noscript>
+    <form data-application>
+      <fieldset>
+        <legend>Licensee information</legend>
+        <div class="fields">
+          <label>Name or Studio name<input name="name" autocomplete="name" required maxlength={limits.name} /><small data-error="name" hidden></small></label>
+          <label>Email address/Discord Username<input name="contact" required maxlength={limits.contact} /><small data-error="contact" hidden></small></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Project information</legend>
+        <div class="fields">
+          <label>Project name<input name="project" required maxlength={limits.project} /><small data-error="project" hidden></small></label>
+          <label>Project URL (optional)<input name="projectUrl" type="url" maxlength={limits.projectUrl} placeholder="https://" /><small data-error="projectUrl" hidden></small></label>
+          <label>Platform<select name="platform" required><option value="">Choose a platform</option>{platforms.map((platform) => <option>{platform}</option>)}</select><small data-error="platform" hidden></small></label>
+          <label data-other hidden>Specify the platform<input name="otherPlatform" maxlength={limits.otherPlatform} disabled /><small data-error="otherPlatform" hidden></small></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>License information</legend>
+        <label>Previously agreed license type<select name="license" required><option value="">Choose a license type</option>{licenseTypes.map((license) => <option>{license}</option>)}</select><small data-error="license" hidden></small></label>
+        <p>Selecting a license type does not grant that license or modify any previously agreed rights.</p>
+        <label>Invoice or commission reference (optional)<input name="reference" maxlength={limits.reference} /><small data-error="reference" hidden></small></label>
+        <label>Additional information (optional)<textarea name="information" rows="4" maxlength={limits.information}></textarea><small data-error="information" hidden></small></label>
+      </fieldset>
+      <fieldset>
+        <legend>Confirmation</legend>
+        <label class="check"><input name="accurate" type="checkbox" required /> <span>I confirm that the information provided is accurate.</span></label>
+        <small data-error="accurate" hidden></small>
+        <label class="check"><input name="policies" type="checkbox" required /> <span>I have read the <a href="/terms">Terms of Service</a> and the <a href="/privacy">Privacy Policy</a> and understand that my request will be reviewed manually.</span></label>
+        <small data-error="policies" hidden></small>
+      </fieldset>
+      <div class="trap" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <p class="disclaimer">Submitting a request does not automatically grant a license. All requests are subject to manual review and verification of the applicable commission agreement and payment status.</p>
+      <button class="primary" type="submit" disabled>Submit license request</button>
+      <p data-status role="alert"></p>
+    </form>
+    <section data-success hidden>
+      <h2 tabindex="-1">License request submitted</h2>
+      <p>Your request has been received and will be reviewed manually. You will be contacted using the information provided if additional details are required or when your certificate is ready.</p>
+      <p>Request ID: <code data-id></code></p>
+      <button type="button" data-copy>Copy request ID</button>
+      <p data-copy-status role="status"></p>
+      <div class="actions"><a href="/licensing">Return to Licensing</a><a href="/">Return to homepage</a></div>
+    </section>
+    <Footer copyright={`© ${new Date().getFullYear()} Gonzalo Ames`} />
+  </main>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-application]')!;
+  const submit = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+  const platform = form.querySelector<HTMLSelectElement>('[name=platform]')!;
+  const other = form.querySelector<HTMLInputElement>('[name=otherPlatform]')!;
+  const status = form.querySelector<HTMLElement>('[data-status]')!;
+  const success = document.querySelector<HTMLElement>('[data-success]')!;
+  let busy = false;
+
+  function updatePlatform() {
+    const visible = platform.value === 'Other';
+    other.disabled = !visible;
+    other.required = visible;
+    other.closest('label')!.hidden = !visible;
+  }
+  platform.addEventListener('change', updatePlatform);
+  updatePlatform();
+
+  function error(key: string, message: string) {
+    const node = [...form.querySelectorAll<HTMLElement>('[data-error]')].find((item) => item.dataset.error === key);
+    if (!node) return;
+    node.id ||= 'error-' + key;
+    node.textContent = message;
+    node.hidden = !message;
+    const input = form.elements.namedItem(key);
+    if (input instanceof HTMLElement) {
+      const element = input;
+      if (message) {
+        element.setAttribute('aria-invalid', 'true');
+        element.setAttribute('aria-describedby', node.id);
+      } else {
+        element.removeAttribute('aria-invalid');
+        element.removeAttribute('aria-describedby');
+      }
+    }
+  }
+  form.addEventListener('invalid', ({ target }) => {
+    if (!(target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement)) return;
+    error(target.name, target.validationMessage);
+  }, true);
+  form.addEventListener('input', ({ target }) => {
+    if (target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement) {
+      error(target.name, '');
+    }
+  });
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (busy) return;
+    form.querySelectorAll<HTMLElement>('[data-error]').forEach((element) => error(element.dataset.error!, ''));
+    const values = new FormData(form);
+    const payload = {
+      ...Object.fromEntries(values),
+      accurate: values.has('accurate'),
+      policies: values.has('policies'),
+    };
+    busy = true;
+    submit.disabled = true;
+    submit.textContent = 'Submitting…';
+    status.textContent = '';
+    try {
+      const response = await fetch('/api/licensing/request', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload), signal: AbortSignal.timeout(15000),
+      });
+      const result = await response.json();
+      if (!response.ok || typeof result.requestId !== 'string') {
+        for (const [key, message] of Object.entries(result.errors ?? {})) {
+          if (typeof message === 'string') error(key, message);
+        }
+        form.querySelector<HTMLElement>('input[aria-invalid], select[aria-invalid], textarea[aria-invalid]')?.focus();
+        status.textContent = result.message || 'Your request could not be submitted. Please try again later.';
+        return;
+      }
+      success.querySelector('[data-id]')!.textContent = result.requestId;
+      form.hidden = true;
+      success.hidden = false;
+      success.querySelector('h2')?.focus();
+    } catch {
+      status.textContent = 'Delivery could not be confirmed. Please try again later.';
+    } finally {
+      busy = false;
+      submit.disabled = false;
+      submit.textContent = 'Submit license request';
+    }
+  });
+  submit.disabled = false;
+  success.querySelector('[data-copy]')?.addEventListener('click', async () => {
+    const feedback = success.querySelector('[data-copy-status]')!;
+    try {
+      await navigator.clipboard.writeText(success.querySelector('[data-id]')!.textContent ?? '');
+      feedback.textContent = 'Request ID copied.';
+    } catch { feedback.textContent = 'Copy unavailable. You can select and copy the request ID above.'; }
+  });
+</script>
+
+<style>
+  .application { width: min(52rem, 100%); margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+  header { margin-block: 2rem; }
+  h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); margin: .35rem 0; }
+  p { color: #d6d3df; line-height: 1.6; }
+  a, .eyebrow { color: var(--main-color-2); }
+  .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; }
+  fieldset { min-inline-size: 0; margin: 0 0 1.5rem; padding: 1rem; border: 1px solid #ffffff28; border-radius: 14px; background: #131522; }
+  legend { padding-inline: .4rem; font-weight: 700; }
+  .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  label { display: grid; gap: .4rem; min-width: 0; }
+  fieldset > label + label { margin-top: 1rem; }
+  input:not([type=checkbox]), select, textarea {
+    width: 100%; min-width: 0; padding: .7rem; font: inherit; color: inherit;
+    background: #090909; border: 1px solid #ffffff33; border-radius: 8px;
+  }
+  textarea { resize: vertical; }
+  .check { display: flex; align-items: baseline; gap: .6rem; }
+  input[type=checkbox] { accent-color: var(--main-color-2); }
+  :focus-visible { outline: 2px solid var(--main-color-2); outline-offset: 3px; }
+  [aria-invalid=true] { border-color: #ff9ca8 !important; }
+  small, [data-status] { color: #ffb6bf; }
+  button, .actions a {
+    font: inherit; padding: .65rem .95rem; border: 1px solid var(--main-color-2); border-radius: 999px;
+    background: transparent; color: var(--main-color-2); cursor: pointer; text-decoration: none;
+  }
+  button:disabled { opacity: .55; cursor: default; }
+  .primary { background: var(--main-color-2); color: #090909; font-weight: 700; }
+  .disclaimer { border-left: 2px solid var(--main-color-2); padding-left: .8rem; }
+  .trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  [hidden] { display: none !important; }
+  code { overflow-wrap: anywhere; }
+  .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem; }
+  @media (max-width: 600px) {
+    .fields { grid-template-columns: minmax(0, 1fr); }
+    .primary { width: 100%; }
+  }
+</style>

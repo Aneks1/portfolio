@@ -7,6 +7,8 @@ import ServicesSection from '../components/ServicesSection.astro';
 import ReviewsSection from '../components/ReviewsSection.astro';
 import ContactSection from '../components/ContactSection.astro';
 import Footer from '../components/Footer.astro';
+import StudioCoverflow from '../components/StudioCoverflow.vue';
+import studioGear from '../data/studio.json';
 import Announcement from '../components/Announcement.astro';
 
 import {
@@ -38,6 +40,7 @@ const featuredMusicAlbums = musicAlbums.filter((album) => album.featured);
       description="Flexible music and audio packages shaped around the needs of your game. All services include unlimited revisions within the agreed project scope. My goal is to make sure the final result aligns with your creative vision."
       services={serviceList}
     />
+    {studioGear.length > 0 && <StudioCoverflow client:load items={studioGear} />}
     <ContactSection />
     <Footer copyright={`© ${new Date().getFullYear()} Gonzalo Ames`} />
   </main>
